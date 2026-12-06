@@ -193,6 +193,20 @@ const fieldPoints = [
 ];
 const fieldPath = [[90, 280], ...fieldPoints].map((p) => p.join(",")).join(" ");
 
+// Lets search engines and AI answers know the 3D viewer's model and render are this team's robot.
+const robotSchema = {
+	"@type": "3DModel",
+	"@id": new URL("/robot/#robot-model", Astro.site).href,
+	name: "Geminii Robotics 2026–2027 FTC robot",
+	description: "CAD model of the robot FTC Team 38977 built for the BIOBUZZ season: the Robonauts Everybot starter design.",
+	encodingFormat: "model/gltf-binary",
+	contentUrl: new URL("/models/everybot.glb", Astro.site).href,
+	image: new URL(robotRender.src, Astro.site).href,
+	isBasedOn: { "@type": "CreativeWork", name: "Robonauts Everybot" },
+	creator: { "@id": new URL("/#organization", Astro.site).href },
+	inLanguage: "en-US",
+};
+
 const buildPhotos = [
 	{ src: kitBuild, alt: "Team members around the robot during a build session" },
 	{ src: wheelPortrait, alt: "Team member holding a mecanum wheel" },
@@ -200,7 +214,7 @@ const buildPhotos = [
 ];
 ---
 
-<MainLayout title="Robot" description="Geminii Robotics, FTC Team 38977 at The Browning School in NYC: our Robonauts Everybot, how we chose it, what broke, our software and our autonomous plan.">
+<MainLayout title="Robot" seoTitle="Our FTC Robot: Everybot Build" description="Geminii Robotics, FTC Team 38977 at The Browning School in NYC: our Robonauts Everybot, how we chose it, what broke, our software and our autonomous plan." schema={[robotSchema]}>
 	<Paragraph slot="subtitle">
 		Our robot is a published starter design, built by a team where most members had never built a robot.
 	</Paragraph>

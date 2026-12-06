@@ -75,17 +75,32 @@ const chipClass =
 		spheres: Sphere[]; // [assembled, exploded]
 	};
 
+	// Start only once the viewer is near the screen AND the visitor has interacted: three.js and the 3 MB model
+	// otherwise block the main thread during page load (Lighthouse mobile TBT was 3.8 s). The poster shows until then.
+	const wakeEvents = ["pointerdown", "pointermove", "keydown", "wheel", "touchstart", "scroll"];
+	let near = false;
+	let interacted = false;
 	let started = false;
-	new IntersectionObserver(
-		(entries, obs) => {
-			if (entries.some((e) => e.isIntersecting) && !started) {
-				started = true;
-				obs.disconnect();
-				init().catch(fail);
-			}
+	const nearObserver = new IntersectionObserver(
+		(entries) => {
+			near = entries.some((e) => e.isIntersecting);
+			maybeStart();
 		},
 		{ rootMargin: "300px" },
-	).observe(stage);
+	);
+	nearObserver.observe(stage);
+	const onInteract = () => {
+		interacted = true;
+		for (const t of wakeEvents) removeEventListener(t, onInteract);
+		maybeStart();
+	};
+	for (const t of wakeEvents) addEventListener(t, onInteract, { passive: true });
+	function maybeStart() {
+		if (started || !near || !interacted) return;
+		started = true;
+		nearObserver.disconnect();
+		init().catch(fail);
+	}
 
 	function fail(err: unknown) {
 		console.error(err);
