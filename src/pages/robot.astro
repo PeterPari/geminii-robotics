@@ -4,6 +4,7 @@ import MainLayout from "../layouts/MainLayout.astro";
 import Paragraph from "../components/Paragraph.astro";
 import Link from "../components/Link.astro";
 import StatTile from "../components/StatTile.astro";
+import RobotViewer from "../components/RobotViewer.astro";
 
 import robotRender from "../assets/robot/geminii-robot.png";
 import armAssembly from "../assets/photos/arm-assembly.jpg";
@@ -33,13 +34,25 @@ const stats = [
 ];
 
 const subsystems = [
-	{ name: "Drivetrain", text: "Mecanum wheels move the robot in any direction, so drivers can line up, collect and get around other robots.", helpers: "David A., Ateeb F., Jason L., Colin P." },
-	{ name: "Intake", text: "Collects game pieces from the field and feeds them into the robot.", helpers: "Elian C., Luca J., Justin L., Ian R." },
-	{ name: "Hopper", text: "Holds game pieces from the intake and guides them to the scoring mechanism.", helpers: "David A., Luca J., Connor V., Oscar Z." },
-	{ name: "Catapult", text: "Launches POLLEN toward the HIVE: long-range scoring without a complex flywheel.", helpers: "Elian C., Ateeb F., Jason L., Connor V." },
-	{ name: "Flower arm", text: "Works with the FLOWER: the Everybot design uses it to pull POLLEN out of a FLOWER.", helpers: "David A., Justin L., Colin P., Oscar Z." },
-	{ name: "Flower hood", text: "Rubber bands lift it with no motor. A hook on the intake releases it, and the spring lets it give way if hit.", helpers: "Elian C., Ateeb F., Luca J., Ian R." },
+	{ id: "drivetrain", name: "Drivetrain", text: "Mecanum wheels move the robot in any direction, so drivers can line up, collect and get around other robots.", helpers: "David A., Ateeb F., Jason L., Colin P." },
+	{ id: "intake", name: "Intake", text: "Collects game pieces from the field and feeds them into the robot.", helpers: "Elian C., Luca J., Justin L., Ian R." },
+	{ id: "hopper", name: "Hopper", text: "Holds game pieces from the intake and guides them to the scoring mechanism.", helpers: "David A., Luca J., Connor V., Oscar Z." },
+	{ id: "catapult", name: "Catapult", text: "Launches POLLEN toward the HIVE: long-range scoring without a complex flywheel.", helpers: "Elian C., Ateeb F., Jason L., Connor V." },
+	{ id: "flower-arm", name: "Flower arm", text: "Works with the FLOWER: the Everybot design uses it to pull POLLEN out of a FLOWER.", helpers: "David A., Justin L., Colin P., Oscar Z." },
+	{ id: "flower-hood", name: "Flower hood", text: "Rubber bands lift it with no motor. A hook on the intake releases it, and the spring lets it give way if hit.", helpers: "Elian C., Ateeb F., Luca J., Ian R." },
 ];
+
+const bySubsystemId = Object.fromEntries(subsystems.map((s) => [s.id, s]));
+const viewerSubsystems = [
+	{ id: "drivetrain", name: "Drivetrain" },
+	{ id: "frame", name: "Frame" },
+	{ id: "intake", name: "Intake" },
+	{ id: "hopper", name: "Hopper" },
+	{ id: "catapult", name: "Catapult" },
+	{ id: "flower-arm", name: "Flower arm" },
+	{ id: "flower-hood", name: "Flower hood" },
+	{ id: "electronics", name: "Electronics" },
+].map((v) => ({ ...v, text: bySubsystemId[v.id]?.text }));
 
 const catapultVsShooter = [
 	{ row: "Motors", catapult: "Fewer", shooter: "More" },
@@ -194,9 +207,7 @@ const buildPhotos = [
 
 	<!-- 1. Hero -->
 	<section id="meet-robot" class={sectionClass} aria-label="Our robot at a glance">
-		<div class="bg-white p-4 sm:p-8 border-3 border-geminii-600 w-full max-w-[640px] mx-auto">
-			<Picture src={robotRender} formats={["avif", "webp"]} widths={[480, 960, 1440]} sizes="(min-width: 640px) 640px, 100vw" alt="Geminii robot, full CAD render" class="w-full h-auto" />
-		</div>
+		<RobotViewer poster={robotRender} posterAlt="Geminii robot, full CAD render" subsystems={viewerSubsystems} />
 		<ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Robot at a glance">
 			{stats.map((s) => <li><StatTile value={s.value} label={s.label} /></li>)}
 		</ul>
@@ -231,6 +242,7 @@ const buildPhotos = [
 				<li class="border-3 border-geminii-600 p-4 flex flex-col gap-2">
 					<h3 class={h3Class}>{s.name}</h3>
 					<p class="text-white">{s.text}</p>
+					<button type="button" hidden data-show-subsystem={s.id} class="self-start font-mono font-bold text-xs uppercase tracking-widest px-2 py-1 border-2 border-geminii-600 text-geminii-600 hover:bg-geminii-600 hover:text-black focus-visible:outline-3 focus-visible:outline-geminii-600 focus-visible:outline-offset-2">Show in 3D</button>
 					<p class="text-white text-sm mt-auto"><span class="font-bold text-geminii-600">Helpers:</span> {s.helpers}</p>
 				</li>
 			))}
