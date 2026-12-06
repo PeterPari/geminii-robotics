@@ -112,6 +112,9 @@ function internalTarget(link, fromPath) {
 	return { path, hash: url.hash ? decodeURIComponent(url.hash.slice(1)) : "", isFile };
 }
 
+/** Search-engine ownership files (e.g. Google's google<hex>.html in public/) are plain text, not pages. */
+export const isVerificationFile = (name) => /^google[0-9a-f]+\.html$|^BingSiteAuth\.xml$/i.test(name);
+
 /** Read every built HTML page in dist/ as { "/team/": html } (404.html stays "/404.html"). */
 export function loadDist(dist) {
 	const pages = {};
@@ -119,7 +122,7 @@ export function loadDist(dist) {
 		for (const name of readdirSync(dir)) {
 			const file = join(dir, name);
 			if (statSync(file).isDirectory()) walk(file);
-			else if (name.endsWith(".html")) {
+			else if (name.endsWith(".html") && !isVerificationFile(name)) {
 				const rel = "/" + relative(dist, file).split(sep).join("/");
 				pages[rel.replace(/index\.html$/, "")] = readFileSync(file, "utf8");
 			}

@@ -1,7 +1,7 @@
 // Run: deno task test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { checkSite, parseTags, SITE } from "./check-seo.mjs";
+import { checkSite, isVerificationFile, parseTags, SITE } from "./check-seo.mjs";
 
 const desc = "A description that is comfortably long enough to pass the minimum length check for this test page.";
 const page = (path, { title = `Page ${path}`, description = `${desc} ${path}`, body = "<h1>Hi</h1>", head = "" } = {}) =>
@@ -54,4 +54,10 @@ test("noindex pages skip ranking checks but still need alt text", () => {
 	const out = errorsFor({ "/404.html": page("/404.html", { title: "", body: "<img src=/a.png>", head: "<meta name=robots content=noindex>" }) });
 	assert.doesNotMatch(out, /title|canonical|h1/);
 	assert.match(out, /has no alt/);
+});
+
+test("search-engine verification files aren't treated as pages", () => {
+	assert.ok(isVerificationFile("google1470fda808335998.html"));
+	assert.ok(!isVerificationFile("index.html"));
+	assert.ok(!isVerificationFile("google.html"));
 });
