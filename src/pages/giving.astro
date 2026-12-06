@@ -2,37 +2,37 @@
 import MainLayout from "../layouts/MainLayout.astro";
 import Paragraph from "../components/Paragraph.astro";
 import Link from "../components/Link.astro";
+import StatTile from "../components/StatTile.astro";
+import algox2 from "../assets/logos/algox2.svg";
+import delta from "../assets/logos/delta.svg";
+import pfizer from "../assets/logos/pfizer.svg";
+import browning from "../assets/logos/browning.svg";
+
+const sponsors = [
+	{ name: "The Browning School", amount: "$5,000", logo: browning },
+	{ name: "AlgoX2", amount: "$1,500", logo: algox2 },
+	{ name: "Pfizer", amount: "$1,000", logo: pfizer },
+	{ name: "Delta", amount: "$500", logo: delta },
+];
+
+const ledger = [
+	{ group: "Fundraising", rows: [{ item: "Sponsors", amount: "$8,000.00", balance: "$8,000.00" }] },
+	{
+		group: "Expenses",
+		rows: [
+			{ item: "Robot Parts", amount: "$3,012.53", balance: "$4,987.47" },
+			{ item: "Registration & Events", amount: "$750.00", balance: "$4,237.47" },
+			{ item: "Team Gear", amount: "$628.50", balance: "$3,608.97" },
+		],
+	},
+];
 ---
 
-<MainLayout title="Giving" description="Support Geminii Robotics, a self-funded student FTC team in New York City. Give online through The Browning School with the note “For Robotics”.">
+<MainLayout title="Giving" description="Support Geminii Robotics, a rookie FTC team at The Browning School in NYC. Give online through The Browning School with the note “For Robotics”.">
 	<Paragraph slot="subtitle">
-		Geminii is a team of students building something from scratch, with no
-		sponsor behind us. Every gift, big or small, goes straight into the work.
+		Gifts go through The Browning School: add the note “For Robotics” so your gift reaches us.
 	</Paragraph>
-	<section class="flex flex-col items-center px-4 pt-0 pb-8 gap-10">
-		<hr class="-mt-10 w-full max-w-150 border-t-2 border-geminii-600" />
-
-		<div class="w-full max-w-150 flex flex-col gap-4">
-			<h2 class="text-white text-4xl font-display font-extrabold">Why give</h2>
-			<Paragraph className="max-w-none">
-				We’re in our very first season, and everything we have, we’ve raised
-				ourselves. Our students even run the team’s finances, so every dollar
-				you give is one they’ll look after and answer for.
-			</Paragraph>
-			<Paragraph className="max-w-none">
-				Your gift pays for parts, tools, and the trip to compete. It also lets
-				us keep showing up for others: mentoring younger students in Intro to
-				Engineering, visiting nursing homes with the Carter Burden Network, and
-				designing bracelets for people with cancer.
-			</Paragraph>
-			<Paragraph className="max-w-none">
-				We’re trying to <strong>engineer for humanity.</strong> Thank you for
-				helping us do it.
-			</Paragraph>
-		</div>
-
-		<hr class="w-full max-w-150 border-t-2 border-geminii-600" />
-
+	<section id="give" class="flex flex-col items-center px-4 pt-0 pb-12 gap-10">
 		<div class="w-full max-w-150 flex flex-col gap-4">
 			<div>
 				<span class="font-mono font-bold text-geminii-600 text-base">01</span>
@@ -71,19 +71,93 @@ import Link from "../components/Link.astro";
 			</div>
 		</div>
 
-		<hr class="w-full max-w-150 border-t-2 border-geminii-600" />
-
-		<p class="text-center text-white text-xl font-display font-bold max-w-150">
-			However you give, thank you. It means more to us than we can say.
-			<span class="block mt-2 text-base font-normal">— The students of Geminii</span>
-		</p>
-
 		<Paragraph className="text-center text-sm">
 			Gifts are processed by the Browning School. If the form does not load,
 			give at <Link href="https://browning.edu/make-an-online-gift" external={true}>browning.edu/make-an-online-gift</Link>
 			(remember the note), or email
 			<Link href="mailto:geminii@browning.edu">geminii@browning.edu</Link>.
 		</Paragraph>
+	</section>
+	<hr class="mx-auto w-9/10 max-w-5xl border-t-2 border-geminii-600" />
+
+	<section id="sponsors" class="w-full max-w-5xl mx-auto px-4 py-12 flex flex-col gap-6" aria-labelledby="sponsors-heading">
+		<div>
+			<h2 id="sponsors-heading" class="text-white text-4xl font-display font-extrabold">Our sponsors</h2>
+		</div>
+		<ul class="grid gap-4 grid-cols-2 lg:grid-cols-4">
+			{sponsors.map((s) => (
+				<li class="flex flex-col gap-2">
+					<div class="bg-white p-3 h-24 flex items-center justify-center">
+						<img src={s.logo.src} alt={s.name} width={s.logo.width} height={s.logo.height} loading="lazy" class="max-h-full max-w-full w-auto h-auto" />
+					</div>
+					<p class="text-white font-bold">{s.name}: <span class="text-geminii-600">{s.amount}</span></p>
+				</li>
+			))}
+		</ul>
+		<Paragraph className="max-w-none">$8,000 from four sponsors funds our first season.</Paragraph>
+	</section>
+	<hr class="mx-auto w-9/10 max-w-5xl border-t-2 border-geminii-600" />
+
+	<section id="where-it-goes" class="w-full max-w-5xl mx-auto px-4 py-12 flex flex-col gap-6" aria-labelledby="where-heading">
+		<div>
+			<h2 id="where-heading" class="text-white text-4xl font-display font-extrabold">Where your money goes</h2>
+		</div>
+		<div class="grid gap-4 sm:grid-cols-3">
+			<StatTile value="$8,000" label="funds raised" />
+			<StatTile value="$8,000" label="season budget" />
+			<StatTile value="4" label="sponsors" />
+		</div>
+		<div class="grid gap-4 md:grid-cols-2">
+			<div class="border-3 border-geminii-600 p-4 flex flex-col gap-3">
+				<h3 class="text-white text-xl font-display font-bold">What a gift does</h3>
+				<p class="text-white">Our $3,608.97 balance goes to:</p>
+				<ul class="list-disc pl-5 text-white flex flex-col gap-2">
+					<li>Spare parts.</li>
+					<li>Odometry pods: sensors that track where the robot is on the field.</li>
+					<li>Event registration.</li>
+				</ul>
+			</div>
+			<div class="border-3 border-geminii-600 p-4 flex flex-col gap-3">
+				<h3 class="text-white text-xl font-display font-bold">Where we are headed</h3>
+				<ul class="list-disc pl-5 text-white flex flex-col gap-2">
+					<li>Goal: raise $10,000 over the next two seasons for merch and a custom robot.</li>
+					<li>Next, we plan to add alumni and family fundraisers.</li>
+				</ul>
+			</div>
+		</div>
+		<Paragraph className="max-w-none">
+			Student finance leads track every dollar in a live spreadsheet. To buy a part, a member
+			submits a request with a link and cost breakdown, and a mentor approves each purchase.
+		</Paragraph>
+		<details class="border-3 border-geminii-600 p-4">
+			<summary class="cursor-pointer font-display font-bold text-white text-xl">Full budget</summary>
+			<div class="overflow-x-auto mt-4">
+				<table class="data-table">
+					<caption class="sr-only">Season ledger</caption>
+					<thead>
+						<tr>
+							<th scope="col">Item</th>
+							<th scope="col">Amount</th>
+							<th scope="col">Balance</th>
+						</tr>
+					</thead>
+					{ledger.map((g) => (
+						<tbody>
+							<tr>
+								<th scope="rowgroup" colspan="3" class="text-geminii-600 uppercase tracking-widest">{g.group}</th>
+							</tr>
+							{g.rows.map((r) => (
+								<tr>
+									<th scope="row">{r.item}</th>
+									<td>{r.amount}</td>
+									<td>{r.balance}</td>
+								</tr>
+							))}
+						</tbody>
+					))}
+				</table>
+			</div>
+		</details>
 	</section>
 </MainLayout>
 

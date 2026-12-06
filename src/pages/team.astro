@@ -1,0 +1,291 @@
+---
+import { Image, Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import StatTile from "../components/StatTile.astro";
+import Paragraph from "../components/Paragraph.astro";
+import Button from "../components/Button.astro";
+import Link from "../components/Link.astro";
+import MainLayout from "../layouts/MainLayout.astro";
+import teamPhoto from "../assets/team/team-photo.png";
+import gem from "../assets/brand/gem-mascot.png";
+import benchBuild from "../assets/photos/bench-build-2.jpg";
+import robotAdjust from "../assets/photos/robot-adjust-field.jpg";
+import gameReview from "../assets/photos/game-review-ipad.jpg";
+
+const heads = import.meta.glob<{ default: ImageMetadata }>("../assets/team/*.png", { eager: true });
+const mentorImgs = import.meta.glob<{ default: ImageMetadata }>("../assets/mentors/*.{png,jpg}", { eager: true });
+const head = (file: string) => heads[`../assets/team/${file}.png`].default;
+const mentorImg = (file: string) => mentorImgs[`../assets/mentors/${file}`].default;
+
+type Person = { name: string; file: string; grade?: string; role?: string; title?: "Captain" | "Director" };
+const line = (p: Person) => [p.grade, p.role].filter(Boolean).join(" · ");
+
+const leaders: Person[] = [
+	{ name: "Nate C.", file: "nate-c", title: "Captain", grade: "Grade 11", role: "Hardware" },
+	{ name: "Brandon C.", file: "brandon-c", title: "Captain", grade: "Grade 11", role: "Organization" },
+	{ name: "William D.", file: "william-d", title: "Captain", grade: "Grade 10", role: "Software" },
+	{ name: "Peter P.", file: "peter-p", title: "Director", grade: "Grade 11", role: "Brand" },
+	{ name: "Ninis T.", file: "ninis-t", title: "Director", grade: "Grade 11", role: "Finance" },
+	{ name: "Earl C.", file: "earl-c", title: "Director", grade: "Grade 11", role: "Management" },
+];
+
+const members: Person[] = [
+	{ name: "David A.", file: "david-a", grade: "Grade 11", role: "Finance" },
+	{ name: "Jeri C.", file: "jeri-c", grade: "Grade 11", role: "Design" },
+	{ name: "Elian C.", file: "elian-c", grade: "Grade 11" },
+	{ name: "Ateeb F.", file: "ateeb-f", grade: "Grade 9", role: "Software" },
+	{ name: "Francisco I.", file: "francisco-i", role: "Organization" },
+	{ name: "Luca J.", file: "luca-j", grade: "Grade 9" },
+	{ name: "Seth L.", file: "seth-l", grade: "Grade 11", role: "Social Media" },
+	{ name: "Jason L.", file: "jason-l", grade: "Grade 10", role: "Scouting" },
+	{ name: "Justin L.", file: "justin-l", grade: "Grade 10", role: "Outreach, Scouting" },
+	{ name: "Colin P.", file: "colin-p", grade: "Grade 11", role: "Finance" },
+	{ name: "Ian R.", file: "ian-r", grade: "Grade 10" },
+	{ name: "Connor V.", file: "connor-v", grade: "Grade 9" },
+	{ name: "Ollie v. M.", file: "ollie-vm", grade: "Grade 11" },
+	{ name: "Oscar Z.", file: "oscar-z", grade: "Grade 10", role: "Strategy" },
+];
+
+const steps = [
+	{ n: 1, name: "Join", text: "Any skill. No experience needed." },
+	{ n: 2, name: "Pick a subteam", text: "Hardware, Software or Organization." },
+	{ n: 3, name: "Learn", text: "Experienced members teach at every meeting." },
+	{ n: 4, name: "Own a job", text: "Learn your subteam’s skills (full skill plan below)." },
+	{ n: 5, name: "Teach", text: "Pass it on to the next beginner." },
+	{ n: 6, name: "Lead or teach", text: "Lead a subteam or teach next year. Planned: members who stay lead next year’s subteams, trained by outgoing captains." },
+];
+
+const subteams = [
+	{ name: "Hardware", lead: "Nate C.", img: benchBuild, alt: "Hardware subteam at work", text: "Build, wire and fix the robot. Beginners start by assembling and 3D-printing Everybot parts (Everybot is a starter robot design for new teams)." },
+	{ name: "Software", lead: "William D.", img: robotAdjust, alt: "Software subteam at work", text: "Program the robot and test it on the field, from driver controls to autonomous." },
+	{ name: "Organization", lead: "Brandon C.", img: gameReview, alt: "Organization subteam at work", text: "Finance, branding, sponsors, outreach and this portfolio. Home for art, finance and marketing." },
+];
+
+const skillPlan = [
+	{ team: "Hardware", goals: ["Assemble and wire an Everybot subsystem to the Control Hub.", "3D-print a replacement part."] },
+	{ team: "Software", goals: ["Change and deploy TeleOp code in Android Studio.", "Run a backup autonomous."] },
+	{ team: "Organization", goals: ["Log a purchase in the finance spreadsheet.", "Draft a sponsor pitch or a portfolio section."] },
+];
+
+type Mentor = { name: string; file: string; title: string; cadence: string; taught: string; changed: string; link?: { text: string; href: string } };
+const mentors: Mentor[] = [
+	{ name: "Dr. Melodie Ting", file: "ting.png", title: "CS & Engineering chair, Browning", cadence: "Coach and club sponsor · daily", taught: "Event logistics; teamwork and communication.", changed: "Runs our budget with us and our AlgoX2 sponsorship", link: { text: "See our finances", href: "/giving/#where-it-goes" } },
+	{ name: "Mr. Emmanuel Jeffers", file: "jeffers.png", title: "CS & Engineering teacher, Browning", cadence: "Coach · daily", taught: "CAD; Strategy and team scouting.", changed: "We now model each part in CAD before building it.", link: { text: "Meet the robot", href: "/robot/#how-it-works" } },
+	{ name: "Adolfo Murillo", file: "murillo.png", title: "Forensic science student, John Jay", cadence: "Via Ultro alumni · weekly", taught: "Portfolio and team management; What judges look for.", changed: "Organized our subteam roles; edits every portfolio draft." },
+	{ name: "Srijan Singh", file: "singh.png", title: "Columbia engineering student; FTC founder", cadence: "Sept 12 Kickoff · twice this season", taught: "Starting an FTC team; Writing the portfolio.", changed: "Each page now shows a decision, its reason and the result." },
+	{ name: "Quincy Douge", file: "douge.jpg", title: "NYC FIRST staff; ECE graduate, NYIT", cadence: "FRC Team 333 mentor · weekly", taught: "Finding sponsors; Outreach.", changed: "Shared Team 333’s sponsor database, the base of our sponsor list.", link: { text: "See our finances", href: "/giving/#where-it-goes" } },
+];
+
+const alumni: { name: string; who: string; learned: string; used: string; link?: { text: string; href: string } }[] = [
+	{ name: "Bennett Choi", who: "Browning robotics alumnus · reviewed our draft (Nov 28)", learned: "state our rookie status, and use each judged award’s criteria as a checklist.", used: "every page names us as a rookie team, and we mapped every page to an award." },
+	{ name: "Vladimir Parizhsky", who: "CTO, AlgoX2 (data-streaming software) · our first sponsor", learned: "how a company decides to sponsor a team: show what the money builds and who it helps.", used: "secured our $1,500 AlgoX2 sponsorship, then used the same pitch with Delta and Pfizer." },
+	{ name: "Mr. Scarazzini", who: "Browning physics teacher · shares our engineering lab", learned: "how launch angle, speed and arc decide where a game piece lands.", used: "we set the catapult’s angle and power to arc POLLEN into the HIVE.", link: { text: "Meet the robot", href: "/robot/#how-it-works" } },
+];
+
+const faqs = [
+	{ q: "Do I need robotics experience to join?", a: "No. Any skill level is welcome and no experience is needed. 14 of our 20 members joined with no robotics experience." },
+	{ q: "What is Geminii Robotics?", a: "Geminii Robotics is FIRST Tech Challenge (FTC) Team 38977, a rookie team at The Browning School, an all-boys school in New York City. It was founded in 2026 by twins Nate C. and Brandon C." },
+	{ q: "Why is it spelled “Geminii”?", a: "The name comes from Gemini, the constellation of the twins Castor and Pollux. The two i’s stand for the twins who founded the team, Nate C. and Brandon C." },
+	{ q: "How is Geminii related to Ultro Robotics?", a: "Ultro Robotics (FTC Team 10539) is The Browning School’s varsity team, and the twins learned FTC on Ultro. Geminii is Browning’s team for beginners. Members with experience move up to varsity." },
+	{ q: "What is FIRST Tech Challenge?", a: "FIRST Tech Challenge is a robotics program from FIRST for students in grades 7 to 12. Teams design, build and program robots and compete with and against other teams each season." },
+	{ q: "What is the 2026–2027 game?", a: "The 2026–2027 FTC game is BIOBUZZ presented by RTX. Our first competition is NYC Qualifier 4 on Dec 6, 2026." },
+	{ q: "Who is Gem?", a: "Gem is our mascot, drawn by team member Jeri C." },
+	{ q: "How can I support or sponsor Geminii Robotics?", a: "Four sponsors gave $8,000 this season. You can give through The Browning School on our Giving page with the note “For Robotics”, or email geminii@browning.edu about sponsorship." },
+	{ q: "How do I contact the team?", a: "Email geminii@browning.edu or message @geminii.robotics on Instagram. The team is based at The Browning School, 337 East 64th Street, New York, NY 10065." },
+	{ q: "Is Geminii Robotics related to Google’s Gemini Robotics?", a: "No. Geminii Robotics, spelled with two i’s, is a student FTC team in New York City. It has no connection to Google DeepMind or its Gemini Robotics AI models." },
+];
+
+const faqSchema = {
+	"@type": "FAQPage",
+	mainEntity: faqs.map(({ q, a }) => ({
+		"@type": "Question",
+		name: q,
+		acceptedAnswer: { "@type": "Answer", text: a },
+	})),
+};
+
+const sectionLabel = "font-mono font-bold text-geminii-600 text-sm uppercase tracking-widest";
+const h2 = "text-white text-4xl font-display font-extrabold";
+const h3 = "text-white text-2xl font-display font-extrabold";
+---
+
+<MainLayout title="Team" description="Join Geminii, FTC Team 38977 at The Browning School in NYC. No robotics experience needed: we teach beginners from zero. Meet the subteams, members and mentors." schema={[faqSchema]}>
+	<Paragraph slot="subtitle">
+		Geminii is a rookie FIRST Tech Challenge (FTC) team at The Browning
+		School in New York City. You don’t need any robotics experience to join.
+	</Paragraph>
+
+	<section id="join" class="w-full max-w-5xl mx-auto px-4 py-12 flex flex-col gap-6" aria-labelledby="join-heading">
+		<div>
+			<p class={sectionLabel}>How we teach beginners</p>
+			<h2 id="join-heading" class={h2}>From beginner to teacher in six steps</h2>
+		</div>
+		<ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+			{steps.map((s) => (
+				<li class="border-3 border-geminii-600 p-4 flex flex-col gap-1">
+					<p class="font-mono font-bold text-geminii-600 text-sm uppercase tracking-widest">Step {s.n}</p>
+					<p class="text-white text-xl font-display font-bold">{s.name}</p>
+					<p class="text-white">{s.text}</p>
+				</li>
+			))}
+		</ol>
+		<StatTile value="15 of 20" label="members came to each session on average, Sept 9 to Dec 4" />
+	</section>
+	<hr class="mx-auto w-9/10 max-w-5xl border-t-2 border-geminii-600" />
+
+	<section id="subteams" class="w-full max-w-5xl mx-auto px-4 py-12 flex flex-col gap-6" aria-labelledby="subteams-heading">
+		<div>
+			<p class={sectionLabel}>Subteams</p>
+			<h2 id="subteams-heading" class={h2}>Pick a subteam</h2>
+		</div>
+		<ul class="grid gap-4 md:grid-cols-3">
+			{subteams.map((s, i) => (
+				<li class="border-3 border-geminii-600 flex flex-col">
+					<Picture src={s.img} formats={["avif", "webp"]} widths={[360, 720]} sizes="(min-width: 768px) 320px, 100vw" alt={s.alt} class="w-full h-48 object-cover" />
+					<div class="p-4 flex flex-col gap-2">
+						<h3 class="text-white text-2xl font-display font-extrabold">{s.name}</h3>
+						<p class="font-mono font-bold text-geminii-600 text-sm uppercase tracking-widest">Captain {s.lead} leads</p>
+						<p class="text-white">{s.text}</p>
+						<p class="text-white"><strong>First goals:</strong> {skillPlan[i].goals.join(" ")}</p>
+					</div>
+				</li>
+			))}
+		</ul>
+		<details class="border-3 border-geminii-600 p-4">
+			<summary class="cursor-pointer font-display font-bold text-white text-xl">The full skill plan</summary>
+			<div class="overflow-x-auto mt-4">
+				<table class="data-table">
+					<caption class="sr-only">Learning goal, steps and check for each subteam</caption>
+					<thead>
+						<tr>
+							<th scope="col">Subteam</th>
+							<th scope="col">Learning goal</th>
+							<th scope="col">Steps</th>
+							<th scope="col">How we check</th>
+						</tr>
+					</thead>
+					<tbody>
+						{skillPlan.map((r) => (
+							<tr>
+								<th scope="row">{r.team}</th>
+								<td>
+									<ul class="list-disc pl-4">{r.goals.map((g) => <li>{g}</li>)}</ul>
+								</td>
+								<td>Open workshop, then a paired build with a captain, then alone.</td>
+								<td>Subteam lead signs off after watching the member do it alone.</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+		</details>
+	</section>
+	<hr class="mx-auto w-9/10 max-w-5xl border-t-2 border-geminii-600" />
+
+	<section id="people" class="w-full max-w-5xl mx-auto px-4 py-12 flex flex-col gap-6" aria-labelledby="people-heading">
+		<div>
+			<p class={sectionLabel}>Meet the team</p>
+			<h2 id="people-heading" class={h2}>Founded by twins</h2>
+		</div>
+		<Paragraph className="max-w-none">
+			Twins Nate C. and Brandon C. learned FTC on Ultro (FTC 10539),
+			Browning’s varsity team. As more Browning students wanted to try
+			robotics, the twins started Geminii in 2026, a team for beginners. Members with experience move up to varsity.
+		</Paragraph>
+		<Picture src={teamPhoto} formats={["avif", "webp"]} widths={[480, 960, 1440]} sizes="(min-width: 1024px) 64rem, 100vw" alt="Geminii team photo" class="w-full h-auto border-3 border-geminii-600" />
+
+		<h3 class={`${h3} mt-6`}>Captains and directors</h3>
+		<ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+			{leaders.map((p) => (
+				<li class="border-3 border-geminii-600 p-4 flex flex-col gap-3">
+					<Picture src={head(p.file)} formats={["avif", "webp"]} widths={[240, 480]} sizes="(min-width: 1024px) 300px, (min-width: 640px) 45vw, 90vw" alt={p.name} class="w-full h-auto" />
+					<div class="flex flex-wrap items-center gap-2">
+						<p class="text-white text-xl font-display font-bold">{p.name}</p>
+						<span class={`font-mono font-bold text-xs uppercase tracking-widest px-2 py-0.5 rounded-full text-black ${p.title === "Captain" ? "bg-geminii-600" : "bg-white"}`}>{p.title}</span>
+					</div>
+					<p class="text-white">{line(p)}</p>
+				</li>
+			))}
+		</ul>
+
+		<h3 class={`${h3} mt-6`}>Members</h3>
+		<ul class="grid gap-3 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+			{members.map((p) => (
+				<li class="border-3 border-geminii-600 p-2 flex flex-col gap-1">
+					<Picture src={head(p.file)} formats={["avif", "webp"]} widths={p.file === "francisco-i" ? [130] : [144, 288]} sizes="(min-width: 1024px) 160px, (min-width: 640px) 25vw, 45vw" alt={p.name} class="w-full h-auto" />
+					<p class="text-white font-display font-bold text-sm">{p.name}</p>
+					{line(p) && <p class="text-white text-xs">{line(p)}</p>}
+				</li>
+			))}
+		</ul>
+
+		<div class="border-3 border-white p-3 flex items-center gap-3 mt-6">
+			<Image src={gem} width={160} height={160} alt="Gem, the Geminii mascot" class="w-14 h-auto shrink-0" />
+			<p class="text-white"><strong>Gem</strong>, our mascot, drawn by member Jeri C.</p>
+		</div>
+	</section>
+	<hr class="mx-auto w-9/10 max-w-5xl border-t-2 border-geminii-600" />
+
+	<section id="mentors" class="w-full max-w-5xl mx-auto px-4 py-12 flex flex-col gap-6" aria-labelledby="mentors-heading">
+		<div>
+			<p class={sectionLabel}>Mentors and professionals</p>
+			<h2 id="mentors-heading" class={h2}>Our coaches and mentors</h2>
+		</div>
+		<ul class="grid gap-4 md:grid-cols-2">
+			{mentors.map((m) => (
+				<li class="border-3 border-geminii-600 p-4 flex gap-4">
+					<Image src={mentorImg(m.file)} width={80} height={96} alt={m.name} class="w-20 h-24 object-cover object-top shrink-0" />
+					<div class="flex flex-col gap-1">
+						<p class="text-white text-xl font-display font-bold">{m.name}</p>
+						<p class="text-white text-sm">{m.title}</p>
+						<p class="font-mono font-bold text-geminii-600 text-xs uppercase tracking-widest">{m.cadence}</p>
+						<p class="text-white"><strong>Teaches us:</strong> {m.taught}</p>
+						<p class="text-white"><strong>How it helped:</strong> {m.changed}{m.link && <> <Link href={m.link.href}>{m.link.text}</Link></>}</p>
+					</div>
+				</li>
+			))}
+		</ul>
+
+		<h3 class={`${h3} mt-6`}>Advisors and professionals</h3>
+		<ul class="grid gap-4 md:grid-cols-3">
+			{alumni.map((a) => (
+				<li class="border-3 border-geminii-600 p-4 flex flex-col gap-1">
+					<p class="text-white text-xl font-display font-bold">{a.name}</p>
+					<p class="text-white text-sm">{a.who}</p>
+					<p class="text-white"><strong>What we learned:</strong> {a.learned}</p>
+					<p class="text-white"><strong>How we used it:</strong> {a.used}{a.link && <> <Link href={a.link.href}>{a.link.text}</Link></>}</p>
+				</li>
+			))}
+		</ul>
+
+		<h3 class={`${h3} mt-6`}>What we give back</h3>
+		<ul class="list-disc pl-6 text-white flex flex-col gap-2">
+			<li><strong>Open workshops, Sept 16 – Oct 2:</strong> captains taught CAD, code and hardware to 30+ students and neighbors. <Link href="/outreach/#events">See our events</Link></li>
+			<li><strong>With Browning’s other robotics teams:</strong> we built the 10th-grade engineering class (40+ a year) and share mentor and funding leads.</li>
+		</ul>
+
+		<div class="bg-geminii-600 text-black p-4 mt-6">
+			<h3 class="text-2xl font-display font-extrabold">Thank you</h3>
+			<p class="text-lg">To our coaches Dr. Melodie Ting and Mr. Emmanuel Jeffers for making the program possible, and to our mentors Adolfo Murillo, Srijan Singh and Quincy Douge.</p>
+		</div>
+	</section>
+	<hr class="mx-auto w-9/10 max-w-5xl border-t-2 border-geminii-600" />
+
+	<section id="questions" class="w-full max-w-5xl mx-auto px-4 py-12 flex flex-col gap-6" aria-labelledby="questions-heading">
+		<div>
+			<p class={sectionLabel}>FAQ</p>
+			<h2 id="questions-heading" class={h2}>Questions</h2>
+		</div>
+		<div class="flex flex-col gap-3">
+			{faqs.map(({ q, a }) => (
+				<details class="border-3 border-geminii-600 p-4">
+					<summary class="cursor-pointer font-display font-bold text-white text-xl">{q}</summary>
+					<Paragraph className="max-w-none mt-3">{a}</Paragraph>
+				</details>
+			))}
+		</div>
+		<div>
+			<Button text="GET IN TOUCH" href="mailto:geminii@browning.edu" />
+		</div>
+	</section>
+</MainLayout>

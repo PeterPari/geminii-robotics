@@ -10,7 +10,7 @@ This file records the keyword research, the keyword map, the technical audit and
 | --- | --- | --- |
 | SEO basics | robots.txt, sitemap, verification-tag and GA plumbing, IndexNow on every deploy | Create GSC, Bing and GA properties; set the 3 repo variables; submit the sitemap; check manual actions and indexing |
 | Keyword research | Done (below) | None |
-| Technical SEO | Done; Lighthouse 100/100/100/100 on home and About | None |
+| Technical SEO | Done; Lighthouse 100/100/100/100 on home | None |
 | On-site and content | Done | Keep the FAQ and season facts current |
 | Off-site | Plan and outreach list (below) | Send the outreach, update FIRST and GitHub listings |
 
@@ -31,9 +31,9 @@ Do these in order once this branch is merged and deployed.
    Then re-run **Actions → Deploy to GitHub Pages → Run workflow**. Each tag appears only while its variable is set.
 5. Click **Verify** in GSC (and Bing).
 6. **Submit the sitemap.** In GSC go to **Sitemaps** and in Bing to **Sitemaps → Submit**, then enter `https://geminii.browning.edu/sitemap-index.xml`.
-7. **Request indexing.** In GSC, run **URL Inspection** on `/`, `/about/`, `/outreach/` and `/giving/` and click **Request indexing** for each.
+7. **Request indexing.** In GSC, run **URL Inspection** on `/`, `/team/`, `/season/`, `/robot/`, `/outreach/` and `/giving/` and click **Request indexing** for each.
 8. **Manual actions.** In GSC open **Security & Manual Actions → Manual actions**. It should say "No issues detected". A new site has none; re-check it monthly along with **Pages** (indexing) and **Core Web Vitals**.
-9. **Confirm indexing.** About a week later, search Google and Bing for `site:geminii.browning.edu`. All four pages should appear. If any is missing, URL Inspection gives the reason.
+9. **Confirm indexing.** About a week later, search Google and Bing for `site:geminii.browning.edu`. All six pages should appear. If any is missing, URL Inspection gives the reason.
 
 Already automated:
 
@@ -50,14 +50,14 @@ No paid keyword tool (Ahrefs, Semrush) was available, so search volume and diffi
 
 "Geminii" is one letter away from **Gemini Robotics**, Google DeepMind's robotics AI. That model has a Wikipedia page, DeepMind product pages and wide press coverage, so a search for "geminii robotics" is likely to be autocorrected or answered with Google's product. A search for "Geminii Robotics" in October 2026 returned only DeepMind and the GitHub repo. The site itself was not indexed yet.
 
-Strategy: always pair the name with qualifiers Google can't confuse, such as **FTC**, **38977**, **Browning** and **NYC**. Answer the mix-up directly on the page; the About page FAQ now has "Is Geminii Robotics related to Google's Gemini Robotics?". Titles and descriptions already follow this pattern.
+Strategy: always pair the name with qualifiers Google can't confuse, such as **FTC**, **38977**, **Browning** and **NYC**. Answer the mix-up directly on the page; the Team page FAQ (`/team/#questions`) has "Is Geminii Robotics related to Google's Gemini Robotics?". Titles and descriptions already follow this pattern.
 
 ### Competitors (who takes the clicks we want)
 
 | Competitor | Why it matters |
 | --- | --- |
 | Google DeepMind "Gemini Robotics" (deepmind.google, Wikipedia, blog.google) | Owns the brand-name results. We can't outrank it for "gemini robotics" and shouldn't try. Win on the qualified terms instead. |
-| Ultro Robotics, FTC 10539 ([ultro.browning.edu](https://ultro.browning.edu)) | The sister team. It ranks #1 for "Browning School robotics". It's a partner, not a rival: a link from it is our best backlink (see section 6). |
+| Ultro Robotics, FTC 10539 ([ultro.browning.edu](https://ultro.browning.edu)) | Browning's varsity team. It ranks #1 for "Browning School robotics". It's a partner, not a rival: a link from it is our best backlink (see section 6). |
 | Ex Nihilo, FTC 30413 ([ultro.browning.edu/ex-nihilo](https://ultro.browning.edu/ex-nihilo/)) | Ultro's community team, also competing for "Browning robotics" searches. |
 | Browning news posts ([browning.edu/news](https://browning.edu/news/robotics-hosts-citywide-scrimmage)) | They rank for Browning robotics queries. |
 | Other NYC FTC teams (Stuy Fission/Fusion, Dalton's Atomic Theory, Brooklyn Tech, St. Edmund Prep Nerd Herd) | They compete for "NYC FTC team" queries. Most have weak or no team sites, so the generic local terms are winnable. |
@@ -76,11 +76,11 @@ Strategy: always pair the name with qualifiers Google can't confuse, such as **F
 
 - geminii ftc, geminii 38977, geminii robotics nyc, geminii browning
 - browning school ftc team, browning robotics team new york
-- ultro robotics affiliate team, ultro geminii
+- ultro robotics varsity team, ultro geminii, browning beginner robotics team
 - rookie ftc team nyc 2026, new ftc team manhattan
 - ftc robotics team upper east side
 - donate to browning robotics, sponsor an ftc team nyc, support student robotics team new york
-- robotics outreach nursing homes nyc, carter burden network robotics
+- robotics outreach nyc, intro to engineering robotics class, robotics workshops nyc
 - student led robotics team new york city
 
 ### Keyword map (one primary target per page, no overlap)
@@ -88,8 +88,10 @@ Strategy: always pair the name with qualifiers Google can't confuse, such as **F
 | Page | Primary keyword | Secondary keywords | Search intent |
 | --- | --- | --- | --- |
 | `/` | Geminii Robotics FTC 38977 | FTC team NYC, Browning School robotics team | Navigational: "who are they" |
-| `/about/` | about Geminii Robotics | founded by twins, Ultro Robotics affiliate, why "Geminii", Gemini vs Geminii, FAQ queries | Informational |
-| `/outreach/` | Geminii Robotics outreach | robotics outreach NYC, Carter Burden Network robotics, Intro to Engineering mentoring | Informational |
+| `/team/` | Geminii Robotics team | FTC team members NYC, rookie FTC team roster, Browning robotics mentors | Informational |
+| `/season/` | Geminii Robotics season | FTC 2026-2027 BIOBUZZ, rookie FTC season NYC, FTC team budget | Informational |
+| `/robot/` | Geminii Robotics robot | FTC BIOBUZZ robot, FTC robot design, mecanum drivetrain | Informational |
+| `/outreach/` | Geminii Robotics outreach | robotics outreach NYC, Intro to Engineering mentoring, robotics workshops NYC | Informational |
 | `/giving/` | donate to Geminii Robotics | sponsor an FTC team NYC, support student robotics, Browning gift "For Robotics" | Transactional |
 
 Each page's title, description, H1 and body follow this map. No two pages share a primary keyword, so there is no cannibalisation.
@@ -101,15 +103,18 @@ Each page's title, description, H1 and body follow this map. No two pages share 
 - **"Donate to an FTC team"** results are fundraising pages (FIRST, booster clubs, Hack Club Bank). They are transactional, with clear steps and trust signals. The Giving page already has numbered steps, Browning as processor, and student-run finances.
 - **"Gemini robotics"** results are about AI models, a different intent entirely. We only need to disambiguate, not compete.
 
-### Questions people ask (answered in the About page FAQ)
+### Questions people ask (answered in the FAQ on the Team page)
 
 1. What is Geminii Robotics?
 2. Why is it spelled "Geminii"?
 3. Is Geminii Robotics related to Google's Gemini Robotics?
 4. How is Geminii related to Ultro Robotics?
-5. What is FIRST Tech Challenge?
-6. How can I support or sponsor the team?
-7. How do I contact the team?
+5. Do I need robotics experience to join?
+6. What is the 2026–2027 game?
+7. Who is Gem?
+8. What is FIRST Tech Challenge?
+9. How can I support or sponsor the team?
+10. How do I contact the team?
 
 These also ship as `FAQPage` structured data. Google now shows FAQ rich results mainly for government and health sites, but the markup still helps other engines and AI answers pick up the text. Candidates for later, once the facts exist: "How do I join Geminii?", "When and where does Geminii compete?", "What robot did Geminii build this season?".
 
@@ -120,11 +125,11 @@ These also ship as `FAQPage` structured data. Google now shows FAQ rich results 
 | HTTPS | ✅ Served by GitHub Pages with a valid certificate. `http://` 301s to `https://`. Enable **Settings → Pages → Enforce HTTPS** if it isn't already ticked. |
 | Duplicate versions | ✅ `peterpari.github.io/geminii-robotics/` 301s to the custom domain. No `www.` host exists. Every page has a self-referencing canonical with a trailing slash. `/index.html` resolves too, but its canonical points to `/`. |
 | Crawl errors | ✅ No broken internal links, and every sitemap URL returns 200. Unknown URLs return a real 404 status with a `noindex` 404 page. |
-| Site speed | ✅ Lighthouse (mobile): Performance 100 on `/`, `/about/` and `/giving/`. Giving scores 79 on Best Practices, entirely because of Blackbaud's donation form (third-party cookies, cache headers). That's out of our control. |
-| Broken links | ✅ All internal links resolve. External links checked: browning.edu, the browning.edu gift page, ultro.browning.edu, carterburdennetwork.org, firstinspires.org. Instagram blocks bots with 429, which is normal. |
+| Site speed | ✅ Lighthouse (mobile): Performance 100 on `/` and `/giving/`. Giving scores 79 on Best Practices, entirely because of Blackbaud's donation form (third-party cookies, cache headers). That's out of our control. |
+| Broken links | ✅ All internal links resolve. External links checked: browning.edu, the browning.edu gift page, ultro.browning.edu, firstinspires.org. Instagram blocks bots with 429, which is normal. |
 | HTTP links on HTTPS pages | ✅ None. The only `http://` strings are SVG XML namespaces, which are not requests. |
-| URL structure | ✅ Short, lowercase, one word per page: `/about/`, `/outreach/`, `/giving/`. |
-| Schema markup | ✅ `SportsTeam`, `WebSite`, `WebPage`, `BreadcrumbList` and `FAQPage` (About). Validate at <https://search.google.com/test/rich-results> and <https://validator.schema.org> after deploy. |
+| URL structure | ✅ Short, lowercase, one word per page: `/team/`, `/outreach/`, `/giving/`. |
+| Schema markup | ✅ `SportsTeam`, `WebSite`, `WebPage`, `BreadcrumbList` and `FAQPage` (Team). Validate at <https://search.google.com/test/rich-results> and <https://validator.schema.org> after deploy. |
 | Page depth | ✅ Every page is 1 click from the home page (nav and footer). |
 | Redirects | ✅ Only 301s: http→https, no trailing slash→trailing slash, github.io→custom domain. No 302s and no chains. |
 
@@ -137,16 +142,16 @@ These also ship as `FAQPage` structured data. Google now shows FAQ rich results 
 | H1 tags | ✅ Exactly one per page. The home page's H1 is visually hidden because the logo intro is the visual title. |
 | Heading order | ✅ No skipped levels (outreach cards now sit under an H2). |
 | Alt text | ✅ Every `<img>` has alt text. Decorative duplicates use `alt=""` with `aria-hidden`. |
-| Internal linking | ✅ Home body links to Outreach and Giving. Outreach links to About and Giving. About links to Giving. Nav and footer link everywhere. |
+| Internal linking | ✅ Home links to Team, Season, Robot, Outreach and Giving. Team links to Giving. `/about/` redirects to `/team/`. Nav and footer link everywhere. |
 | Keyword cannibalisation | ✅ None (see the keyword map). |
-| Content audit and pruning | ✅ 4 indexable pages, all with a distinct purpose, so there is nothing to prune. The legacy `/old/` Ultro pages were already removed. |
-| Content freshness | ✅ Current for the first (2026–27) season. **Each season:** update the "first season" wording on About and Giving, add competition results, and add a robot or season page. Fresh, specific content ranks better. |
+| Content audit and pruning | ✅ 7 indexable pages, all with a distinct purpose, so there is nothing to prune. The legacy `/old/` Ultro pages were already removed. |
+| Content freshness | ✅ Current for the first (2026–27) season. **Each season:** update the "first season" wording on Home, Team and Giving, add competition results, and add a robot or season page. Fresh, specific content ranks better. |
 
 ## 5. Ideas for growing content (highest value first)
 
 1. **A season or robot page** (`/robots/` or `/season/2026-27/`): robot name, photos, events and awards. This gives Google new, linkable content each year and matches how Ultro's site is set up.
 2. **Real photos** of the team, robot and outreach, with descriptive alt text. Image search is a real source of traffic for team sites.
-3. **An outreach story** after each Carter Burden visit or Intro to Engineering session, which gives the local news and school paper something to link to.
+3. **An outreach story** after each open workshop or Intro to Engineering session, which gives the local news and school paper something to link to.
 
 ## 6. Off-site SEO
 
@@ -161,13 +166,12 @@ No backlink tool was available. Sources found manually:
 
 | Site | How to get the link | Who |
 | --- | --- | --- |
-| **ultro.browning.edu** | Add Geminii to Ultro's About page or footer ("affiliate team: Geminii, FTC 38977"). Today it doesn't mention Geminii at all. **Most valuable link.** | Ultro web team |
+| **ultro.browning.edu** | Add Geminii to Ultro's About page or footer ("beginner team: Geminii, FTC 38977"). Today it doesn't mention Geminii at all. **Most valuable link.** | Ultro web team |
 | **browning.edu** | Ask Communications to link the team from the athletics/clubs or STEM page, and from a news post about the new team. | Browning Communications |
 | **FTC Events / FIRST Dashboard** | Once team 38977 is registered, set the team's **website** field to `https://geminii.browning.edu` in the FIRST dashboard. FTCScout and other aggregators copy that listing. | Team coach or lead mentor |
 | **Instagram @geminii.robotics** | Put `https://geminii.browning.edu` in the bio. | Team |
 | **GitHub repo** | Set the repo's **About → Website** to `https://geminii.browning.edu`. The description still says it's Ultro's website; change it to "Website for Geminii Robotics, FTC Team 38977". | Repo owner |
 | **The Monthly Panther** (school paper) | Pitch a story on the new team founded by twins, with a link. | Team |
-| **Carter Burden Network** | Ask to be listed as a community or volunteer partner, with a link. | Team |
 | **NYC FIRST** (nycfirst.org) | Get listed in team spotlights and event recaps. | Team |
 
 ### Unlinked mentions

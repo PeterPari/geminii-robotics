@@ -4,12 +4,22 @@ import Button from "../components/Button.astro";
 import Paragraph from "../components/Paragraph.astro";
 import Link from "../components/Link.astro";
 import Socials from "../components/Socials.astro";
+import StatTile from "../components/StatTile.astro";
+import { Picture } from "astro:assets";
+import teamPhoto from "../assets/team/team-photo.png";
+
+const cards = [
+	{ title: "Team", href: "/team/", text: "Meet the 20 students, the mentors, and how a beginner becomes a teacher." },
+	{ title: "Season", href: "/season/", text: "Our rookie season month by month: goals, firsts and what's next." },
+	{ title: "Robot", href: "/robot/", text: "How our robot works, what broke, and how we fixed it." },
+	{ title: "Outreach", href: "/outreach/", text: "How we bring new students into robotics." },
+];
 ---
 
 <BaseLayout
 	title="Geminii Robotics ♊︎ FTC Team 38977 | New York City"
 	expandedNav={true}
-	description="Geminii Robotics is FIRST Tech Challenge (FTC) Team 38977, a student-led robotics team at The Browning School in New York City. We engineer for humanity."
+	description="Geminii Robotics is FIRST Tech Challenge (FTC) Team 38977, a rookie robotics team for beginners at The Browning School, an all-boys school in New York City."
 >
 	<div
 		id="landing"
@@ -21,26 +31,51 @@ import Socials from "../components/Socials.astro";
 		>
 			<h1 class="sr-only">Geminii Robotics, FIRST Tech Challenge Team 38977</h1>
 			<h2 class="text-white text-4xl font-display font-extrabold">
-				What is Geminii?
+				Geminii Robotics · FTC Team 38977
 			</h2>
 			<Paragraph>
-				Geminii Robotics is <Link href="https://www.firstinspires.org/robotics/ftc" external={true}><strong>FIRST Tech Challenge</strong></Link> (FTC)
-				Team 38977, a robotics team based at <Link href="https://browning.edu" external={true}>The Browning School</Link>, a New York City all-boys school.
+				A rookie robotics team at <Link href="https://browning.edu" external={true}>The Browning School</Link> in New York City,
+				for students who have never built a robot.
+				FTC is <Link href="https://www.firstinspires.org/robotics/ftc" external={true}>FIRST Tech Challenge</Link>.
+			</Paragraph>
+			<div class="flex flex-col sm:flex-row gap-4 items-center justify-center">
+				<Button text="MEET THE TEAM" href="/team/" />
+				<Button text="SUPPORT US" href="/giving/" />
+			</div>
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 w-full max-w-5xl text-left">
+				<StatTile value="20" label="members" />
+				<StatTile value="14" label="of them new to robotics" />
+				<StatTile value="30" label="after-school sessions, Sept 9 to Dec 4" />
+				<StatTile value="3" label="subteams: Hardware, Software, Organization" />
+			</div>
+			<Paragraph>
+				First competition: NYC Qualifier 4, Dec 6, 2026 · Game: BIOBUZZ presented by RTX
+			</Paragraph>
+			<Picture
+				src={teamPhoto}
+				formats={["avif", "webp"]}
+				widths={[480, 960, 1440]}
+				sizes="(min-width: 1024px) 64rem, 100vw"
+				alt="Geminii team photo"
+				class="w-full max-w-5xl h-auto border-3 border-geminii-600"
+			/>
+			<ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 w-full max-w-5xl text-left">
+				{cards.map(({ title, href, text }) => (
+					<li class="flex">
+						<a href={href} class="flex flex-col gap-2 w-full border-3 border-geminii-600 p-4 text-white hover:bg-geminii-600 hover:text-black transition-colors focus-visible:ring-3 focus-visible:ring-white focus:outline-hidden">
+							<span class="font-display font-bold text-xl">{title}</span>
+							<span>{text}</span>
+						</a>
+					</li>
+				))}
+			</ul>
+			<Paragraph>
+				Twins Nate C. and Brandon C. started Geminii in 2026. The name comes from Gemini,
+				the constellation of the twins Castor and Pollux; the two i’s stand for the two of them.
 			</Paragraph>
 			<Paragraph>
-				With our <strong>student-led</strong>, innovative designs and
-				high-performing autonomous projects, our ultimate goal is to use the
-				skills we learned in FTC to <strong
-					class="whitespace-nowrap">engineer for humanity.</strong
-				>
+				A constellation is just stars until someone draws the lines. That is what Geminii does.
 			</Paragraph>
-			<Paragraph>
-				Off the field, we mentor younger students and visit nursing homes
-				through our <Link href="/outreach/">community outreach</Link>. We are
-				entirely self-funded, so every <Link href="/giving/">gift to the team</Link>
-				goes straight into the work.
-			</Paragraph>
-			<Button text="ABOUT US" href="/about/" />
 		</div>
 		<Socials rotation="vertical" id="home-socials" className="fixed bottom-6 right-6 z-10 will-change-transform" />
 	</div>

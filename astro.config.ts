@@ -12,6 +12,10 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
 
+  redirects: {
+    "/about": "/team/",
+  },
+
   prefetch: {
     prefetchAll: true,
   },

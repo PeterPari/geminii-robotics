@@ -1,6 +1,6 @@
 # Geminii Robotics Website
 
-This repository houses the website for Geminii Robotics, the Browning School's secondary FTC robotics team, deployed at <https://geminii.browning.edu>. It started as a copy of the [Ultro Robotics](https://ultro.browning.edu) site; the legacy Ultro pages that used to live under `/old/` were removed and can be recovered from git commit `a6e601f`.
+This repository houses the website for Geminii Robotics, The Browning School's FTC team built for beginners, deployed at <https://geminii.browning.edu>. It started as a copy of the [Ultro Robotics](https://ultro.browning.edu) site; the legacy Ultro pages that used to live under `/old/` were removed and can be recovered from git commit `a6e601f`.
 
 Our website uses the [Astro](https://astro.build/) web framework, as well as [Tailwind CSS](https://tailwindcss.com/) and [daisyUI](https://daisyui.com/) for styling. The typeface is Arvo, self-hosted under `public/assets/fonts/`.
 
@@ -51,6 +51,8 @@ Run development server:
 deno run dev
 ```
 
+Or double-click `server.command` (macOS): restarts the dev server on port 4321 and opens it in the browser.
+
 Build site pages (located in `dist/`):
 ```bash
 deno run build
@@ -65,14 +67,14 @@ deno run preview
 Every push to `main` builds the site and publishes `dist/` to GitHub Pages via `.github/workflows/deploy.yml`. In the repo's **Settings → Pages**, **Source** must be set to **GitHub Actions** (not "Deploy from a branch", which serves the raw Astro source and 404s). The custom domain is kept in `public/CNAME`.
 
 # SEO
-Every page gets its title, meta description, canonical URL, Open Graph/Twitter card tags and JSON-LD structured data from `src/layouts/BaseLayout.astro`. Pass `title` and `description` when adding a page; `image`, `noindex` and `schema` (extra schema.org nodes, e.g. the About page's FAQ) are optional. The sitemap (`/sitemap-index.xml`) is linked from `/robots.txt`, and each deploy submits it to IndexNow (Bing and others). The default share image is `public/og-image.png` (1200×630).
+Every page gets its title, meta description, canonical URL, Open Graph/Twitter card tags and JSON-LD structured data from `src/layouts/BaseLayout.astro`. Pass `title` and `description` when adding a page; `image`, `noindex` and `schema` (extra schema.org nodes, e.g. the Team page's FAQ) are optional. The sitemap (`/sitemap-index.xml`) is linked from `/robots.txt`, and each deploy submits it to IndexNow (Bing and others). The default share image is `public/og-image.png` (1200×630).
 
 Google Analytics and the Search Console / Bing verification tags turn on when these GitHub repository variables are set: `PUBLIC_GA_MEASUREMENT_ID`, `PUBLIC_GOOGLE_SITE_VERIFICATION`, `PUBLIC_BING_SITE_VERIFICATION`.
 
 The keyword map, audit results and setup steps are in [docs/SEO.md](docs/SEO.md).
 
 # TODO
-- [ ] finish building content pages
+- [x] finish building content pages
 - [ ] convert navbar to use CSS scroll-driven animations instead of JS
 - [ ] View Transition API
 - [ ] inline critical css (see [@playform/inline](https://github.com/PlayForm/Inline))
