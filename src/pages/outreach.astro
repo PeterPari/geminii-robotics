@@ -1,44 +1,200 @@
 ---
+import { Picture } from "astro:assets";
 import MainLayout from "../layouts/MainLayout.astro";
 import Paragraph from "../components/Paragraph.astro";
-import Card from "../components/Card.astro";
 import Link from "../components/Link.astro";
 import Button from "../components/Button.astro";
+import StatTile from "../components/StatTile.astro";
+
+const photos = import.meta.glob<{ default: ImageMetadata }>("../assets/photos/*.jpg", { eager: true });
+const photo = (name: string) => photos[`../assets/photos/${name}`].default;
+
+const plan = [
+	{
+		objective: "Bring new students into FIRST",
+		strategy: "Club Fair, open workshops, then a team",
+		grows: "Captains lead next year; some move to varsity",
+		result: "30+ trained; 14 joined with no robotics experience",
+	},
+	{
+		objective: "Start every 10th grader in engineering",
+		strategy: "Input on the Intro to Engineering curriculum",
+		grows: "Class students can switch into robotics",
+		result: "40+ students a year",
+	},
+	{
+		objective: "Make Geminii known outside Browning",
+		strategy: "Instagram, 1 to 2 posts a week",
+		grows: "Brings FIRST beyond our school",
+		result: "Sept 19 Maker Faire; 61 followers; Nov 14 Carter Burden Network senior visit: cancelled by the host",
+	},
+];
+
+const events = [
+	{
+		kind: "Event",
+		date: "Sept 12, 2026",
+		title: "NYC FIRST Kickoff",
+		description: "NYC FIRST’s season kickoff, held at our school: judging workshops and a BIOBUZZ field walkthrough.",
+		outcome: "Our captains volunteered to help run it.",
+		image: "kickoff-2026.jpg",
+		alt: "NYC FIRST Kickoff",
+	},
+	{
+		kind: "Workshops",
+		date: "Sept 16–Oct 2",
+		title: "Four open workshops",
+		description: "Captains taught CAD, organization, software and hardware.",
+		outcome: "30+ students trained.",
+		image: "workshop-2026-portrait.jpg",
+		alt: "Four open workshops",
+	},
+	{
+		kind: "Recruiting",
+		date: "Sept 18, 2026",
+		title: "Browning Club Fair",
+		description: "We pitched robotics to students who had never tried it.",
+		outcome: "20 joined; 14 had no robotics experience.",
+		image: "club-fair-2026.jpg",
+		alt: "Browning Club Fair",
+	},
+	{
+		kind: "Public demo",
+		date: "Sept 19, 2026",
+		title: "Coney Island Maker Faire",
+		description: "Brandon C., Nate C. and Seth L. showed our robot.",
+		outcome: "Robotics fans saw it; Seth L. made an Instagram video.",
+		image: "maker-faire-2026.jpg",
+		alt: "A visitor drives the robot at the Coney Island Maker Faire",
+	},
+	{
+		kind: "Teaching",
+		date: "All year",
+		title: "Intro to Engineering class",
+		description: "Our input shaped the 10th-grade curriculum.",
+		outcome: "All 40+ 10th graders.",
+		image: "intro-engineering-portrait.jpg",
+		alt: "Intro to Engineering class",
+	},
+];
+
+const stats = [
+	{ value: "100+", label: "People reached" },
+	{ value: "30+", label: "Students trained" },
+	{ value: "25", label: "Outreach hours" },
+	{ value: "7", label: "Events" },
+];
 ---
 
-<MainLayout title="Outreach" description="Geminii Robotics outreach: mentoring Intro to Engineering students and visiting NYC nursing homes with the Carter Burden Network to share FIRST robotics.">
+<MainLayout title="Outreach" description="Geminii Robotics, FTC Team 38977 at The Browning School in NYC, brings new students into robotics with workshops, a Club Fair, Intro to Engineering and more.">
 	<Paragraph slot="subtitle">
-		Geminii is built around more than just building robots. Our goal is to
-		mentor younger students before they go into harder robotics to be
-		reliable and knowledgeable while connecting with the community.
+		We bring students who have never touched a robot into robotics, through open workshops, the Club Fair and Browning’s 10th-grade engineering class.
 	</Paragraph>
-	<section class="relative flex justify-center my-16 w-full" aria-labelledby="programs-heading">
-		<h2 id="programs-heading" class="sr-only">Our outreach programs</h2>
-		<div class="flex flex-wrap justify-center content-start gap-4 max-w-full">
-			<Card title="Intro to Engineering">
-				<p slot="description">
-					We work with the 10<sup>th</sup> Grade curriculum class
-					<em>Intro to Engineering</em> in order to help students ease
-					into robotics without being thrown into it.
-				</p>
-			</Card>
-			<Card title="Carter Burden Network">
-				<p slot="description">
-					Geminii is going to nursing homes through the <Link
-						href="https://www.carterburdennetwork.org/"
-						external={true}>Carter Burden Network</Link
-					> to bridge the technology gap and explain what we do to older
-					folks to spread the word of FIRST. We're also designing
-					bracelets for people with cancer.
-				</p>
-			</Card>
+
+	<section class="w-full max-w-5xl mx-auto px-4 py-12 flex flex-col gap-6 pb-0" aria-label="Outreach numbers">
+		<div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+			{stats.map(({ value, label }) => <StatTile value={value} label={label} />)}
 		</div>
 	</section>
-	<section class="flex flex-col items-center text-center px-4 pb-16 gap-6">
-		<Paragraph>
-			Our outreach is funded by the team itself. <Link href="/about/">Learn more about Geminii</Link>,
-			or help us reach more people with a gift.
+
+	<section id="events" class="w-full max-w-5xl mx-auto px-4 py-12 flex flex-col gap-6" aria-labelledby="events-heading">
+		<div>
+			<p class="font-mono font-bold text-geminii-600 text-sm uppercase tracking-widest">Events</p>
+			<h2 id="events-heading" class="text-white text-4xl font-display font-extrabold">What we did this fall</h2>
+		</div>
+		<ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+			{events.map((e) => (
+				<li class="border-3 border-geminii-600 flex flex-col">
+					<Picture
+						src={photo(e.image)}
+						formats={["avif", "webp"]}
+						widths={[480, 800]}
+						sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+						alt={e.alt}
+						class="w-full h-56 object-cover"
+					/>
+					<div class="p-4 flex flex-col gap-2">
+						<p class="font-mono font-bold text-geminii-600 text-xs uppercase tracking-widest">
+							{e.kind} · {e.date}
+						</p>
+						<h3 class="text-white text-xl font-display font-bold">{e.title}</h3>
+						<p class="text-white">{e.description}</p>
+						<p class="text-white"><strong class="text-geminii-600">Result:</strong> {e.outcome}</p>
+					</div>
+				</li>
+			))}
+		</ul>
+		<Paragraph className="max-w-none">
+			Vladimir Parizhsky, a software engineer and CTO new to FIRST, now helps our
+			software team. <Link href="/team/#mentors">Meet our mentors</Link>.
 		</Paragraph>
+	</section>
+	<hr class="mx-auto w-9/10 max-w-5xl border-t-2 border-geminii-600" />
+
+	<section id="plan" class="w-full max-w-5xl mx-auto px-4 py-12 flex flex-col gap-6" aria-labelledby="plan-heading">
+		<div>
+			<p class="font-mono font-bold text-geminii-600 text-sm uppercase tracking-widest">Goals</p>
+			<h2 id="plan-heading" class="text-white text-4xl font-display font-extrabold">Why we do outreach</h2>
+		</div>
+		<Paragraph className="max-w-none">
+			We want to bring new students into FIRST, start every 10th grader in engineering,
+			and make Geminii known outside Browning.
+		</Paragraph>
+		<details class="border-3 border-geminii-600 p-4">
+			<summary class="cursor-pointer font-display font-bold text-white text-xl">Our outreach plan</summary>
+			<div class="overflow-x-auto mt-4">
+				<table class="data-table">
+					<caption class="sr-only">Outreach objectives, strategies, how each grows FIRST, and results</caption>
+					<thead>
+						<tr>
+							<th scope="col">Objective</th>
+							<th scope="col">Strategy</th>
+							<th scope="col">Grows FIRST</th>
+							<th scope="col">Result</th>
+						</tr>
+					</thead>
+					<tbody>
+						{plan.map((row) => (
+							<tr>
+								<th scope="row">{row.objective}</th>
+								<td>{row.strategy}</td>
+								<td>{row.grows}</td>
+								<td>{row.result}</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+		</details>
+	</section>
+	<hr class="mx-auto w-9/10 max-w-5xl border-t-2 border-geminii-600" />
+
+	<section id="follow" class="w-full max-w-5xl mx-auto px-4 py-12 flex flex-col gap-6" aria-labelledby="follow-heading">
+		<div>
+			<p class="font-mono font-bold text-geminii-600 text-sm uppercase tracking-widest">Instagram</p>
+			<h2 id="follow-heading" class="text-white text-4xl font-display font-extrabold">Follow us</h2>
+		</div>
+		<Paragraph className="max-w-none">
+			Find us on Instagram at <Link href="https://www.instagram.com/geminii.robotics/" external={true}>@geminii.robotics</Link>:
+			61 followers, 1 to 2 posts a week.
+		</Paragraph>
+	</section>
+	<hr class="mx-auto w-9/10 max-w-5xl border-t-2 border-geminii-600" />
+
+	<section id="give-back" class="w-full max-w-5xl mx-auto px-4 py-12 flex flex-col gap-6" aria-labelledby="give-back-heading">
+		<div>
+			<p class="font-mono font-bold text-geminii-600 text-sm uppercase tracking-widest">Giving back</p>
+			<h2 id="give-back-heading" class="text-white text-4xl font-display font-extrabold">What we give back</h2>
+		</div>
+		<Paragraph className="max-w-none">
+			Our open workshops taught CAD, code and hardware to 30+ students and neighbors, and interest in Geminii grew.
+			All season, we have built the 10th-grade engineering class (40+ a year) with Browning’s other robotics teams
+			and shared mentor and funding leads with them.
+		</Paragraph>
+	</section>
+	<hr class="mx-auto w-9/10 max-w-5xl border-t-2 border-geminii-600" />
+
+	<section class="flex flex-col items-center text-center px-4 py-12 pb-16 gap-6">
 		<Button text="SUPPORT OUR OUTREACH" href="/giving/" />
 	</section>
 </MainLayout>

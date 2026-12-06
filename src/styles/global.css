@@ -278,6 +278,9 @@ pre {
 
 #mobile-menu[data-open] > li:nth-child(2) { transition-delay: 20ms; }
 #mobile-menu[data-open] > li:nth-child(3) { transition-delay: 40ms; }
+#mobile-menu[data-open] > li:nth-child(4) { transition-delay: 60ms; }
+#mobile-menu[data-open] > li:nth-child(5) { transition-delay: 80ms; }
+#mobile-menu[data-open] > li:nth-child(6) { transition-delay: 100ms; }
 
 #mobile-menu a {
     touch-action: manipulation;
@@ -327,6 +330,48 @@ pre {
    out of the viewport at 360 px (font sizes are unchanged) */
 main > section > div > h1 {
     overflow-wrap: anywhere;
+}
+
+/* data tables (team, season, robot, outreach pages); wrap in .overflow-x-auto for phones */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--gm-white);
+    text-align: left;
+}
+
+.data-table caption {
+    caption-side: top;
+    text-align: left;
+    padding-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.data-table th,
+.data-table td {
+    padding: 0.5rem 0.75rem;
+    vertical-align: top;
+    border-bottom: 1px solid var(--gm-white);
+}
+
+.data-table thead th {
+    color: var(--gm-teal);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.875rem;
+    border-bottom: 3px solid var(--gm-teal);
+    white-space: nowrap;
+}
+
+.data-table tbody th {
+    font-weight: 700;
+}
+
+.data-table tfoot td,
+.data-table tfoot th {
+    font-weight: 700;
+    border-bottom: 0;
+    border-top: 3px solid var(--gm-teal);
 }
 
 /* home intro: wordmark alone, breathes, then shrinks into the nav (see NavigationBar.astro) */

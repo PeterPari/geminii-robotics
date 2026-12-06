@@ -1,0 +1,614 @@
+---
+import { Picture } from "astro:assets";
+import MainLayout from "../layouts/MainLayout.astro";
+import Paragraph from "../components/Paragraph.astro";
+import Link from "../components/Link.astro";
+import StatTile from "../components/StatTile.astro";
+
+import robotRender from "../assets/robot/geminii-robot.png";
+import armAssembly from "../assets/photos/arm-assembly.jpg";
+import intakePrototype from "../assets/photos/intake-prototype-field-2.jpg";
+import catapultCracked from "../assets/photos/catapult-cracked.jpg";
+import nectarJam from "../assets/photos/nectar-jam.jpg";
+import nectarServo from "../assets/photos/nectar-servo-arm.jpg";
+import kitBuild from "../assets/photos/kit-build-group-3.jpg";
+import wheelPortrait from "../assets/photos/mecanum-wheel-portrait-4.jpg";
+import drivetrainCloseup from "../assets/photos/mecanum-drivetrain-closeup.jpg";
+
+const sectionClass = "w-full max-w-5xl mx-auto px-4 py-12 flex flex-col gap-6";
+const kickerClass = "font-mono font-bold text-geminii-600 text-sm uppercase tracking-widest";
+const h2Class = "text-white text-4xl font-display font-extrabold";
+const h3Class = "text-white text-xl font-display font-bold";
+const pillClass = "font-mono font-bold text-xs uppercase tracking-widest px-2 py-0.5 rounded-full";
+const photoClass = "w-full h-auto border-3 border-geminii-600";
+const detailsClass = "border-3 border-geminii-600 p-4";
+const summaryClass = "cursor-pointer font-display font-bold text-white text-xl";
+
+// ---- Meet the robot ----
+const stats = [
+	{ value: "15 / 20", label: "members built part of this robot" },
+	{ value: "Mecanum", label: "drivetrain" },
+	{ value: "~22 lb", label: "robot weight, estimated" },
+	{ value: "~45", label: "points per practice match" },
+];
+
+const subsystems = [
+	{ name: "Drivetrain", text: "Mecanum wheels move the robot in any direction, so drivers can line up, collect and get around other robots.", helpers: "David A., Ateeb F., Jason L., Colin P." },
+	{ name: "Intake", text: "Collects game pieces from the field and feeds them into the robot.", helpers: "Elian C., Luca J., Justin L., Ian R." },
+	{ name: "Hopper", text: "Holds game pieces from the intake and guides them to the scoring mechanism.", helpers: "David A., Luca J., Connor V., Oscar Z." },
+	{ name: "Catapult", text: "Launches POLLEN toward the HIVE: long-range scoring without a complex flywheel.", helpers: "Elian C., Ateeb F., Jason L., Connor V." },
+	{ name: "Flower arm", text: "Works with the FLOWER: the Everybot design uses it to pull POLLEN out of a FLOWER.", helpers: "David A., Justin L., Colin P., Oscar Z." },
+	{ name: "Flower hood", text: "Rubber bands lift it with no motor. A hook on the intake releases it, and the spring lets it give way if hit.", helpers: "Elian C., Ateeb F., Luca J., Ian R." },
+];
+
+const catapultVsShooter = [
+	{ row: "Motors", catapult: "Fewer", shooter: "More" },
+	{ row: "Parts", catapult: "Fewer", shooter: "More" },
+	{ row: "Cost", catapult: "Lower", shooter: "Higher" },
+	{ row: "Repairs", catapult: "Easier", shooter: "Harder" },
+];
+
+const expectedValue = [
+	{ label: "Expected", value: "points × success rate" },
+	{ label: "Park-only", value: "8 × ~100% = ~8.0 pts" },
+	{ label: "Odometry", value: "28 × 80% target = 22.4 pts" },
+	{ label: "Break-even", value: "8 ÷ 28 = ~29%" },
+	{ label: "Gain/match", value: "22.4 − 8.0 = +14.4 pts" },
+];
+
+// ---- Design process ----
+const processSteps = [
+	{ n: 1, name: "Research and analysis", purpose: "Study the game and how it scores.", when: "Late Sept–Oct:", how: "After the Sept 12 Kickoff, we researched the game and the competition.", links: [{ text: "Game analysis", href: "#how-we-decided" }] },
+	{ n: 2, name: "Brainstorming", purpose: "Compare design options.", when: "Oct:", how: "We scored three robot options on five weighted criteria. The stock Everybot won, 82 of 100; Everybot + our changes 72; custom 58.", links: [{ text: "Design decision", href: "#how-we-decided" }] },
+	{ n: 3, name: "Design and CAD", purpose: "Plan part layout and fit in CAD.", when: "Sept–Oct:", how: "We designed our first custom robot in CAD. It had more untested parts than first-time builders could finish, so we set it aside.", links: [{ text: "Design decision", href: "#how-we-decided" }, { text: "What broke", href: "#what-broke" }] },
+	{ n: 4, name: "Building and programming", purpose: "Hardware builds; Software codes.", when: "Oct–Nov:", how: "We built, wired and programmed this year’s Everybot, then field-tested it.", links: [{ text: "Season timeline", href: "/season/#timeline" }, { text: "How the robot works", href: "#how-it-works" }] },
+	{ n: 5, name: "Testing and iteration", purpose: "Test, document, fix and repeat.", when: "Nov:", how: "Catapult parts cracked in testing. We reprinted them in PETG with more infill.", links: [{ text: "What broke", href: "#what-broke" }] },
+];
+
+const gameAnalysis = [
+	{ task: "HIVE TIP (auto or TeleOp)", points: "20", built: "Catapult that launches POLLEN into the HIVE from range" },
+	{ task: "Auto LEAVE + PARK", points: "3 + 5", built: "Backup autonomous routines that always run" },
+	{ task: "POLLEN or NECTAR in a CELL or our FLOWER", points: "2 each", built: "Intake, hopper and flower arm" },
+	{ task: "End-of-match PARK", points: "5", built: "Time saved for parking at the end of every match" },
+];
+
+// ---- Design decision ----
+const options = [
+	{ name: "Custom CAD design", pros: ["Fits our own strategy", "Teaches full design"], cons: ["~25% CADded after 9 sessions", "No build guide or starter code"] },
+	{ name: "Stock Robonauts Everybot", pros: ["Build guide, CAD, starter code", "Made for new teams"], cons: ["Same robot many teams run", "No odometry built in"] },
+	{ name: "Everybot + our changes", pros: ["Keeps the stock base", "Room for odometry, upgrades"], cons: ["Changes need extra testing", "Less driver practice time"] },
+];
+
+const matrix = [
+	{ criterion: "Time to a working robot by Dec 6", weight: 30, custom: "1/5", stock: "5/5", changes: "3/5", basis: "Custom ~9 more CAD weeks; stock by Nov; odometry ~2–3 wks est." },
+	{ criterion: "Scoring potential", weight: 25, custom: "5/5", stock: "3/5", changes: "4/5", basis: "Stock ~45 pts/match; odometry enables 28-pt auto; custom untested" },
+	{ criterion: "Repairable by first-time builders", weight: 20, custom: "2/5", stock: "5/5", changes: "4/5", basis: "Build guide and parts list: stock yes, custom none, changes mostly" },
+	{ criterion: "What members learn", weight: 15, custom: "5/5", stock: "3/5", changes: "4/5", basis: "Custom: full design; stock: build, wire, code; changes: both" },
+	{ criterion: "Cost", weight: 10, custom: "2/5", stock: "4/5", changes: "3/5", basis: "Custom ~$4,000 est.; stock $3,012.53 actual; changes ~$3,200 est." },
+];
+
+const jamOptions = [
+	{ option: "Driver backs up, retries", jams: "6 of 10", cost: "$0", time: "None", result: "Most runs still stop", chosen: false },
+	{ option: "Hopper redesign", jams: "Unknown", cost: "~$25 est.", time: "~2–3 weeks est.", result: "Not built", chosen: false },
+	{ option: "Servo pusher (chosen)", jams: "1 of 10", cost: "~$0", time: "~1–2 sessions est.", result: "One press clears jams", chosen: true },
+];
+
+const prototypes = [
+	{ name: "Arm assembly", photo: armAssembly, alt: "Arm assembly", tested: "Stock Everybot arm, as designed.", learned: "Proven arm saved testing time; we kept it." },
+	{ name: "Intake prototype", photo: intakePrototype, alt: "Intake prototype", tested: "Stock Everybot intake, as designed.", learned: "NECTAR jammed at POLLEN; we added a pusher." },
+];
+
+// ---- Iterations ----
+const iterations = [
+	{
+		n: 1, title: "Custom CAD design → Everybot", date: "Oct 2026",
+		challenge: "After 3 weeks, we were about a quarter of the way through CADding our own robot. At that pace, it would not be built and tested before our first qualifier.",
+		fix: "We switched to the Robonauts Everybot, a published starter robot design, to make the build easier for the beginners on our team.",
+		result: "A working robot by November.",
+		lessonLabel: "What we learned", lesson: "Build what we can finish → staged odometry; test first.",
+		photos: [] as { src: ImageMetadata; alt: string; label: string }[],
+	},
+	{
+		n: 2, title: "Everybot catapult parts", date: "Nov 2026",
+		challenge: "Catapult parts printed at 15% infill (faster, less filament) cracked during testing.",
+		fix: "We reprinted them in PETG at 100% infill, on Mr. Jeffers’ and Ultro’s advice.",
+		result: "50 practice launches since the reprint, with no cracks.",
+		lessonLabel: "What we learned", lesson: "Test the robot before competition to catch problems like this early.",
+		photos: [{ src: catapultCracked, alt: "A cracked 15% infill catapult part, showing the hollow grid inside", label: "Cracked · 15% infill" }],
+	},
+	{
+		n: 3, title: "NECTAR pusher servo", date: "Dec 2, 2026",
+		challenge: "In testing, NECTAR wedged at the POLLEN opening instead of reaching the flower hood, jamming the mechanism.",
+		fix: "A servo swings a bar into stuck NECTAR and pushes it up into the hood: cheap, with no redesign.",
+		result: "One button press clears a NECTAR jam and unclogs the catapult. Next: redesign for the 1 in 10 runs that still jam.",
+		lessonLabel: "What we learned", lesson: "Test with real game pieces early; try an add-on before a redesign.",
+		photos: [
+			{ src: nectarJam, alt: "A game piece wedged under the bar at the POLLEN opening", label: "Jammed" },
+			{ src: nectarServo, alt: "The servo-driven bar that pushes stuck NECTAR up into the flower hood", label: "Servo arm" },
+		],
+	},
+];
+
+// ---- Software ----
+const features = [
+	{
+		name: "NECTAR unjammer",
+		problem: "NECTAR wedged at the POLLEN opening and jammed the catapult, and the driver had no way to clear it.",
+		solution: "One button drives a servo that swings a bar into the stuck NECTAR and pushes it up into the flower hood.",
+		result: "One press clears a jam. Practice runs stopped by a jam fell from 6 in 10 to 1 in 10.",
+		chartLabel: "Practice runs stopped by a jam (of 10)",
+		max: 10, unit: "",
+		before: 6, after: 1,
+	},
+	{
+		name: "Redundancy",
+		problem: "The robot often disconnected, and if anything was off, the program broke.",
+		solution: "Failsafes let the robot keep running when some features fail.",
+		result: "Start-up and troubleshooting fell from 15 minutes to 5.",
+		chartLabel: "Minutes to start up and troubleshoot",
+		max: 15, unit: " min",
+		before: 15, after: 5,
+	},
+];
+
+// ---- Autonomous ----
+const tuningPlan = [
+	{ step: "Set up Road Runner in our code", status: "Done" },
+	{ step: "Add wheel encoders and odometry pods", status: "Next" },
+	{ step: "Check the robot tracks its position", status: "Planned" },
+	{ step: "Tune speed and turning", status: "Planned" },
+	{ step: "Build the path below; test to 4 of 5 runs", status: "Planned" },
+];
+
+const autoSteps = [
+	{ n: 1, action: "Drive off the wall: LEAVE", points: "3 pts" },
+	{ n: 2, action: "Drive to our nearest FLOWER", points: "0 pts" },
+	{ n: 3, action: "Collect POLLEN from the FLOWER", points: "0 pts" },
+	{ n: 4, action: "Turn to face our HIVE", points: "0 pts" },
+	{ n: 5, action: "Launch POLLEN into the up-facing CELL until the HIVE TIPS", points: "20 pts" },
+	{ n: 6, action: "Drive to our LOADING ZONE and PARK", points: "5 pts" },
+];
+
+const autoStats = [
+	{ value: "28", label: "planned points" },
+	{ value: "80%", label: "target success" },
+	{ value: "25 s", label: "of 30 s auto" },
+];
+
+const fieldPoints = [
+	[90, 245], [110, 50], [150, 38], [200, 100], [230, 150], [255, 255],
+];
+const fieldPath = [[90, 280], ...fieldPoints].map((p) => p.join(",")).join(" ");
+
+const buildPhotos = [
+	{ src: kitBuild, alt: "Team members around the robot during a build session" },
+	{ src: wheelPortrait, alt: "Team member holding a mecanum wheel" },
+	{ src: drivetrainCloseup, alt: "Close-up of a mecanum wheel on the drivetrain" },
+];
+---
+
+<MainLayout title="Robot" description="Geminii Robotics, FTC Team 38977 at The Browning School in NYC: our Robonauts Everybot, how we chose it, what broke, our software and our autonomous plan.">
+	<Paragraph slot="subtitle">
+		Our robot is a published starter design, built by a team where most members had never built a robot.
+	</Paragraph>
+
+	<!-- 1. Hero -->
+	<section id="meet-robot" class={sectionClass} aria-label="Our robot at a glance">
+		<div class="bg-white p-4 sm:p-8 border-3 border-geminii-600 w-full max-w-[640px] mx-auto">
+			<Picture src={robotRender} formats={["avif", "webp"]} widths={[480, 960, 1440]} sizes="(min-width: 640px) 640px, 100vw" alt="Geminii robot, full CAD render" class="w-full h-auto" />
+		</div>
+		<ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Robot at a glance">
+			{stats.map((s) => <li><StatTile value={s.value} label={s.label} /></li>)}
+		</ul>
+	</section>
+	<hr class="mx-auto w-9/10 max-w-5xl border-t-2 border-geminii-600" />
+
+	<!-- 2. The game -->
+	<section id="the-game" class={sectionClass} aria-labelledby="the-game-heading">
+		<div>
+			<p class={kickerClass}>The game</p>
+			<h2 id="the-game-heading" class={h2Class}>The game in 60 seconds</h2>
+		</div>
+		<div class="bg-geminii-600 text-black p-6 flex flex-col gap-3">
+			<p>BIOBUZZ is the 2026–2027 FIRST Tech Challenge game. Robots collect game pieces called POLLEN and NECTAR. Each one scored in a CELL or in your FLOWER is worth 2 points. Launching POLLEN into a HIVE’s up-facing CELL until the HIVE tips is worth 20 points, so we built our robot around a catapult.</p>
+			<p>Each match starts with an autonomous period, when the robot drives itself (leaving the starting wall earns 3 points and parking 5), and ends with drivers parking for 5 more.</p>
+		</div>
+	</section>
+	<hr class="mx-auto w-9/10 max-w-5xl border-t-2 border-geminii-600" />
+
+	<!-- 3. How it works -->
+	<section id="how-it-works" class={sectionClass} aria-labelledby="how-it-works-heading">
+		<div>
+			<p class={kickerClass}>The robot</p>
+			<h2 id="how-it-works-heading" class={h2Class}>How the robot works</h2>
+		</div>
+		<Paragraph className="max-w-none">
+			We chose the 2026–27 Robonauts Everybot, a starter robot design that the Robonauts (FRC Team 118) publish for new and under-mentored teams. Our first custom design was more than a team of mostly first-time builders could finish before competition. With a published design, every member could learn assembly, wiring, programming and testing on a robot that works.
+		</Paragraph>
+
+		<ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+			{subsystems.map((s) => (
+				<li class="border-3 border-geminii-600 p-4 flex flex-col gap-2">
+					<h3 class={h3Class}>{s.name}</h3>
+					<p class="text-white">{s.text}</p>
+					<p class="text-white text-sm mt-auto"><span class="font-bold text-geminii-600">Helpers:</span> {s.helpers}</p>
+				</li>
+			))}
+		</ul>
+
+		<p class="text-white"><strong>Brandon C. and Nate C.</strong> led the build of every subsystem, with the helpers listed on each and 3 more members.</p>
+
+		<div class="bg-geminii-600 text-black p-4">
+			<h3 class="font-display font-bold text-xl">What we changed</h3>
+			<p>From the stock Everybot: a servo pusher that clears NECTAR jams (see <a class="underline text-black" href="#what-broke">What broke, and how we fixed it</a>), parts reprinted in black, and our team name on the bar.</p>
+		</div>
+
+		<div class="flex flex-col gap-3">
+			<h3 class={h3Class}>Why a catapult, not a shooter</h3>
+			<p class="text-white">A catapult needs fewer motors and parts than a shooter, costs less and is easier to repair.</p>
+			<details class={detailsClass}>
+				<summary class={summaryClass}>Catapult vs shooter table</summary>
+				<div class="overflow-x-auto mt-4">
+					<table class="data-table">
+						<caption class="sr-only">Catapult compared with shooter</caption>
+						<thead>
+							<tr><th scope="col"><span class="sr-only">Factor</span></th><th scope="col">Catapult</th><th scope="col">Shooter</th></tr>
+						</thead>
+						<tbody>
+							{catapultVsShooter.map((r) => (
+								<tr><th scope="row">{r.row}</th><td>{r.catapult}</td><td>{r.shooter}</td></tr>
+							))}
+						</tbody>
+					</table>
+				</div>
+			</details>
+		</div>
+
+		<ul class="grid gap-4 sm:grid-cols-3" aria-label="Build photos">
+			{buildPhotos.map((p) => (
+				<li>
+					<Picture src={p.src} formats={["avif", "webp"]} widths={[480, 960]} sizes="(min-width: 640px) 30vw, 100vw" alt={p.alt} class={`${photoClass} aspect-4/3 object-cover`} />
+				</li>
+			))}
+		</ul>
+	</section>
+	<hr class="mx-auto w-9/10 max-w-5xl border-t-2 border-geminii-600" />
+
+	<!-- 4. What broke -->
+	<section id="what-broke" class={sectionClass} aria-labelledby="what-broke-heading">
+		<div>
+			<p class={kickerClass}>Iterations and challenges</p>
+			<h2 id="what-broke-heading" class={h2Class}>What broke, and how we fixed it</h2>
+		</div>
+		<ol class="flex flex-col gap-6">
+			{iterations.map((it) => (
+				<li class="border-3 border-geminii-600 p-4 flex flex-col gap-3">
+					<div class="flex flex-wrap items-center gap-3">
+						<span class="font-display font-bold text-geminii-600 text-3xl leading-none" aria-hidden="true">{it.n}</span>
+						<h3 class={h3Class}><span class="sr-only">Iteration {it.n}: </span>{it.title}</h3>
+						<span class={`${pillClass} bg-white text-black`}>{it.date}</span>
+					</div>
+					{it.photos.length > 0 && (
+						<div class="grid gap-3 sm:grid-cols-2">
+							{it.photos.map((p) => (
+								<figure class="flex flex-col gap-1 max-w-md">
+									<Picture src={p.src} formats={["avif", "webp"]} widths={[480, 800]} sizes="(min-width: 640px) 40vw, 100vw" alt={p.alt} class={photoClass} />
+									<figcaption class="font-mono font-bold text-xs uppercase tracking-widest text-geminii-600">{p.label}</figcaption>
+								</figure>
+							))}
+						</div>
+					)}
+					<dl class="flex flex-col gap-2 text-white">
+						<div><dt class="font-bold text-geminii-600">What went wrong</dt><dd>{it.challenge}</dd></div>
+						<div><dt class="font-bold text-geminii-600">What we did</dt><dd>{it.fix}</dd></div>
+						<div><dt class="font-bold text-geminii-600">What happened</dt><dd>{it.result}</dd></div>
+						<div><dt class="font-bold text-geminii-600">{it.lessonLabel}</dt><dd>{it.lesson}</dd></div>
+					</dl>
+				</li>
+			))}
+		</ol>
+	</section>
+	<hr class="mx-auto w-9/10 max-w-5xl border-t-2 border-geminii-600" />
+
+	<!-- 5. Software -->
+	<section id="software" class={sectionClass} aria-labelledby="software-heading">
+		<div>
+			<p class={kickerClass}>Software</p>
+			<h2 id="software-heading" class={h2Class}>Our code</h2>
+		</div>
+		<Paragraph className="max-w-none">Our programmers wrote their first robot code this season. We program in Java in Android Studio with FTC Dashboard, and keep our code on our team’s own GitHub.</Paragraph>
+
+		<ul class="grid gap-4 lg:grid-cols-2">
+			{features.map((f) => (
+				<li class="border-3 border-geminii-600 p-4 flex flex-col gap-3">
+					<h3 class={h3Class}>{f.name}</h3>
+					<p class="text-white"><span class="font-bold text-geminii-600">Problem:</span> {f.problem}</p>
+					<p class="text-white"><span class="font-bold text-geminii-600">Solution:</span> {f.solution}</p>
+					<div class="flex flex-col gap-2">
+						<p class="font-mono font-bold text-xs uppercase tracking-widest text-white">{f.chartLabel}</p>
+						<div class="flex items-center gap-3">
+							<span class="text-white w-28 shrink-0">Before: <strong>{f.before}{f.unit}</strong></span>
+							<div class="flex-1 h-5" aria-hidden="true"><div class="h-full bg-white" style={`width:${(f.before / f.max) * 100}%`}></div></div>
+						</div>
+						<div class="flex items-center gap-3">
+							<span class="text-white w-28 shrink-0">After: <strong>{f.after}{f.unit}</strong></span>
+							<div class="flex-1 h-5" aria-hidden="true"><div class="h-full bg-geminii-600" style={`width:${(f.after / f.max) * 100}%`}></div></div>
+						</div>
+					</div>
+					<p class="text-white"><span class="font-bold text-geminii-600">Result:</span> {f.result}</p>
+				</li>
+			))}
+		</ul>
+
+		<details class={detailsClass}>
+			<summary class={summaryClass}>Code structure and testing</summary>
+			<ul class="list-disc pl-6 flex flex-col gap-2 text-white mt-4">
+				<li>Road Runner is next.</li>
+				<li><strong>Structure:</strong> <code>teleOpControlModeLinear</code> runs TeleOp, the driver-controlled part of the match (gamepad, drive, servos and catapult). Three backup autos (<code>AutoParkTimed</code>, <code>AutoParkEncoder</code>, <code>AutoParkOdometry</code>) cover failures.</li>
+				<li><strong>Testing:</strong> before each match, we check the catapult, intake, NECTAR feed and TeleOp connection.</li>
+			</ul>
+		</details>
+	</section>
+	<hr class="mx-auto w-9/10 max-w-5xl border-t-2 border-geminii-600" />
+
+	<!-- 6. Autonomous -->
+	<section id="autonomous" class={sectionClass} aria-labelledby="autonomous-heading">
+		<div>
+			<p class={kickerClass}>Autonomous and odometry</p>
+			<h2 id="autonomous-heading" class={h2Class}>Where autonomous is going</h2>
+		</div>
+		<Paragraph className="max-w-none">Right now the robot can drive off the wall, launch POLLEN and park, and these basic routines always work. The catapult shot varies, so we don’t score in autonomous yet. Next we’re adding odometry (two small extra wheels with sensors, called dead-wheel pods) so the robot knows where it is and can follow a planned path.</Paragraph>
+
+		<div class="flex flex-col gap-3">
+			<h3 class={h3Class}>Odometry · planned</h3>
+			<Paragraph className="max-w-none">We don’t have odometry yet. The Everybot leaves room for it: we plan two dead-wheel pods that roll on the floor, plus the Control Hub’s built-in IMU for heading.</Paragraph>
+			<figure class="flex flex-col gap-2 max-w-sm">
+				<svg viewBox="0 0 300 260" width="100%" role="img" aria-label="Planned odometry layout, top view. A square robot with the front at the top, a wheel at each corner, pod A running front to back on the left, pod B running side to side near the back, and the Control Hub with its IMU in the middle." class="w-full h-auto" font-family="Arvo, serif">
+					<rect x="60" y="45" width="180" height="170" fill="#000" stroke="#fff" stroke-width="3" />
+					<rect x="44" y="53" width="16" height="42" fill="#fff" />
+					<rect x="240" y="53" width="16" height="42" fill="#fff" />
+					<rect x="44" y="165" width="16" height="42" fill="#fff" />
+					<rect x="240" y="165" width="16" height="42" fill="#fff" />
+					<path d="M150 8 L136 30 L146 30 L146 45 L154 45 L154 30 L164 30 Z" fill="#00c7c5" />
+					<text x="124" y="26" text-anchor="end" font-size="12" font-weight="700" fill="#fff">FRONT</text>
+					<rect x="108" y="92" width="8" height="64" fill="#00c7c5" />
+					<text x="88" y="130" text-anchor="middle" font-size="16" font-weight="700" fill="#00c7c5">A</text>
+					<rect x="125" y="188" width="64" height="8" fill="#00c7c5" />
+					<text x="157" y="181" text-anchor="middle" font-size="16" font-weight="700" fill="#00c7c5">B</text>
+					<rect x="140" y="92" width="76" height="46" fill="#000" stroke="#00c7c5" stroke-width="3" />
+					<text x="178" y="112" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">CONTROL</text>
+					<text x="178" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">HUB · IMU</text>
+				</svg>
+				<figcaption class="font-mono font-bold text-xs uppercase tracking-widest text-geminii-600">Planned odometry layout · top view</figcaption>
+			</figure>
+		</div>
+
+		<div class="flex flex-col gap-3">
+			<h3 class={h3Class}>Autonomous · planned routine</h3>
+			<figure class="flex flex-col gap-2 max-w-sm">
+				<svg viewBox="0 0 300 300" width="100%" role="img" aria-label="Planned autonomous path on a top-view field schematic. The robot starts against our wall at the bottom, drives off the wall (1), to the FLOWER at the top (2), collects POLLEN (3), turns toward the HIVES in the center (4), launches POLLEN (5), then drives to the LOADING ZONE in the bottom-right corner and parks (6). The GARDEN is the top-left corner." class="w-full h-auto" font-family="Arvo, serif">
+					<rect x="5" y="5" width="290" height="290" fill="#000" stroke="#fff" stroke-width="3" />
+					<rect x="5" y="5" width="70" height="70" fill="#000" stroke="#00c7c5" stroke-width="2" />
+					<text x="40" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">GARDEN</text>
+					<rect x="105" y="5" width="100" height="22" fill="#000" stroke="#00c7c5" stroke-width="2" />
+					<text x="155" y="21" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" dy="-1">FLOWER</text>
+					<rect x="115" y="125" width="70" height="50" fill="#000" stroke="#00c7c5" stroke-width="2" />
+					<text x="150" y="155" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">HIVES</text>
+					<rect x="215" y="215" width="80" height="80" fill="#000" stroke="#00c7c5" stroke-width="2" />
+					<text x="255" y="285" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" dx="0">LOADING ZONE</text>
+					<polyline points={fieldPath} fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 5" />
+					<text x="90" y="276" text-anchor="start" font-size="10" font-weight="700" fill="#fff" dx="8">START: AGAINST OUR WALL</text>
+					{fieldPoints.map((p, i) => (
+						<>
+							<circle cx={p[0]} cy={p[1]} r="10" fill="#00c7c5" />
+							<text x={p[0]} y={p[1] + 4} text-anchor="middle" font-size="12" font-weight="700" fill="#000">{i + 1}</text>
+						</>
+					))}
+				</svg>
+				<figcaption class="font-mono font-bold text-xs uppercase tracking-widest text-geminii-600">Planned path · numbers = steps. Schematic, not to scale</figcaption>
+			</figure>
+
+			<div class="overflow-x-auto">
+				<table class="data-table">
+					<caption class="sr-only">The six steps of the planned autonomous routine</caption>
+					<thead>
+						<tr><th scope="col">Step</th><th scope="col">Action</th><th scope="col">Points</th></tr>
+					</thead>
+					<tbody>
+						{autoSteps.map((a) => (
+							<tr><th scope="row">{a.n}</th><td>{a.action}</td><td>{a.points}</td></tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+
+			<ul class="grid gap-4 sm:grid-cols-3">
+				{autoStats.map((s) => <li><StatTile value={s.value} label={s.label} /></li>)}
+			</ul>
+		</div>
+
+		<details class={detailsClass}>
+			<summary class={summaryClass}>Why odometry first, and our tuning plan</summary>
+			<div class="flex flex-col gap-6 mt-4">
+				<div class="flex flex-col gap-3">
+					<h3 class={h3Class}>Road Runner · set up, not tuned</h3>
+					<p class="text-white">Road Runner is software that makes the robot follow a planned path.</p>
+					<p class="font-mono font-bold text-xs uppercase tracking-widest text-geminii-600">Tuning plan, in order</p>
+					<ol class="flex flex-col gap-2">
+						{tuningPlan.map((t, i) => (
+							<li class="flex flex-wrap items-center gap-3 border-3 border-geminii-600 p-3 text-white">
+								<span class="font-display font-bold text-geminii-600 text-xl" aria-hidden="true">{i + 1}</span>
+								<span class="flex-1 min-w-48">{t.step}</span>
+								<span class={`${pillClass} ${t.status === "Planned" ? "bg-white" : "bg-geminii-600"} text-black`}>{t.status}</span>
+							</li>
+						))}
+					</ol>
+				</div>
+				<div class="border-3 border-white p-4 flex flex-col gap-3">
+					<h3 class={h3Class}>Why odometry comes first</h3>
+					<p class="text-white"><span class="font-bold text-geminii-600">Question:</span> Is our 28-point auto worth more than our safe 8-point park?</p>
+					<dl class="grid gap-x-4 gap-y-1 sm:grid-cols-[auto_1fr] text-white">
+						{expectedValue.map((e) => (
+							<>
+								<dt class="font-bold text-geminii-600">{e.label}</dt>
+								<dd>{e.value}</dd>
+							</>
+						))}
+					</dl>
+					<p class="text-white">Worst case: a failed run scores 0 points.</p>
+					<p class="text-white"><span class="font-bold text-geminii-600">Decision:</span> Odometry beats park-only even at a success rate far below our 80% target, so it is the first change we will make to our robot.</p>
+				</div>
+			</div>
+		</details>
+	</section>
+	<hr class="mx-auto w-9/10 max-w-5xl border-t-2 border-geminii-600" />
+
+	<!-- 7. How we decided -->
+	<section id="how-we-decided" class={sectionClass} aria-labelledby="how-we-decided-heading">
+		<div>
+			<p class={kickerClass}>Design process and decisions</p>
+			<h2 id="how-we-decided-heading" class={h2Class}>How we decided</h2>
+		</div>
+
+		<details class={detailsClass}>
+			<summary class={summaryClass}>Our five-step design process</summary>
+			<div class="overflow-x-auto mt-4">
+				<table class="data-table">
+					<caption class="sr-only">The five steps of our design process</caption>
+					<thead>
+						<tr><th scope="col">Step</th><th scope="col">Purpose</th><th scope="col">How we used it this season</th><th scope="col">See</th></tr>
+					</thead>
+					<tbody>
+						{processSteps.map((s) => (
+							<tr>
+								<th scope="row">{s.n}. {s.name}</th>
+								<td>{s.purpose}</td>
+								<td><strong class="text-geminii-600">{s.when}</strong> {s.how}</td>
+								<td>
+									<ul>
+										{s.links.map((l) => <li><Link href={l.href}>{l.text}</Link></li>)}
+									</ul>
+								</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+		</details>
+
+		<details class={detailsClass}>
+			<summary class={summaryClass}>Game analysis</summary>
+			<div class="flex flex-col gap-3 mt-4">
+				<div class="overflow-x-auto">
+					<table class="data-table">
+						<caption class="sr-only">Game tasks, their points and what we built</caption>
+						<thead>
+							<tr><th scope="col">Task</th><th scope="col">Points</th><th scope="col">What we built</th></tr>
+						</thead>
+						<tbody>
+							{gameAnalysis.map((g) => (
+								<tr><th scope="row">{g.task}</th><td>{g.points}</td><td>{g.built}</td></tr>
+							))}
+						</tbody>
+					</table>
+				</div>
+				<p class="bg-geminii-600 text-black p-4 font-bold">One HIVE TIP is worth 10 POLLEN in a CELL (20 ÷ 2), so we built the robot around the catapult.</p>
+			</div>
+		</details>
+
+		<details class={detailsClass}>
+			<summary class={summaryClass}>Three options and our decision matrix</summary>
+			<div class="flex flex-col gap-4 mt-4">
+				<h3 class={h3Class}>Three options for our first robot</h3>
+				<ul class="grid gap-4 md:grid-cols-3">
+					{options.map((o) => (
+						<li class="border-3 border-geminii-600 p-4 flex flex-col gap-3">
+							<h4 class="text-white text-lg font-display font-bold">{o.name}</h4>
+							<ul class="flex flex-col gap-2 text-white">
+								{o.pros.map((p) => <li><span class="font-bold text-geminii-600">+</span> <span class="sr-only">Pro:</span>{p}</li>)}
+								{o.cons.map((c) => <li><span class="font-bold text-geminii-600">–</span> <span class="sr-only">Con:</span>{c}</li>)}
+							</ul>
+						</li>
+					))}
+				</ul>
+
+				<p class="text-white">Ranked for a rookie team before Dec 6; no overlapping criteria. <span class="font-bold text-geminii-600">How points work:</span> weight × score ÷ 5.</p>
+				<div class="overflow-x-auto">
+					<table class="data-table">
+						<caption class="sr-only">Weighted decision matrix for the three robot options</caption>
+						<thead>
+							<tr>
+								<th scope="col">Criterion (weight)</th>
+								<th scope="col">Custom CAD</th>
+								<th scope="col">Stock Everybot</th>
+								<th scope="col">Everybot + our changes</th>
+								<th scope="col">Basis</th>
+							</tr>
+						</thead>
+						<tbody>
+							{matrix.map((m) => (
+								<tr>
+									<th scope="row">{m.criterion} ({m.weight})</th>
+									<td>{m.custom}</td><td>{m.stock}</td><td>{m.changes}</td>
+									<td>{m.basis}</td>
+								</tr>
+							))}
+						</tbody>
+						<tfoot>
+							<tr><th scope="row">Weighted total (/100)</th><td>58</td><td>82</td><td>72</td><td></td></tr>
+						</tfoot>
+					</table>
+				</div>
+
+				<div class="bg-geminii-600 text-black p-4">
+					<h3 class="font-display font-bold text-xl">Decision</h3>
+					<p>We built the stock Everybot first (82/100); it worked by November. Changes come only when testing shows a need: so far the NECTAR pusher and PETG reprints, with odometry next.</p>
+				</div>
+			</div>
+		</details>
+
+		<details class={detailsClass}>
+			<summary class={summaryClass}>Clearing NECTAR jams: options we compared</summary>
+			<div class="flex flex-col gap-3 mt-4">
+				<div class="overflow-x-auto">
+					<table class="data-table">
+						<caption class="sr-only">Three ways to clear NECTAR jams</caption>
+						<thead>
+							<tr><th scope="col">Option</th><th scope="col">Practice runs stopped by a jam</th><th scope="col">Cost</th><th scope="col">Time to build</th><th scope="col">Result</th></tr>
+						</thead>
+						<tbody>
+							{jamOptions.map((j) => (
+								<tr class={j.chosen ? "bg-geminii-600 text-black" : ""}>
+									<th scope="row">{j.option}</th>
+									<td>{j.jams}</td><td>{j.cost}</td><td>{j.time}</td><td>{j.result}</td>
+								</tr>
+							))}
+						</tbody>
+					</table>
+				</div>
+				<p class="text-white"><span class="font-bold text-geminii-600">Chosen: servo pusher.</span> Fewest stopped runs, ~$0 (parts in our lab), no redesign before Dec 6.</p>
+			</div>
+		</details>
+
+		<details class={detailsClass}>
+			<summary class={summaryClass}>Prototypes</summary>
+			<ul class="grid gap-4 sm:grid-cols-2 mt-4">
+				{prototypes.map((p) => (
+					<li class="border-3 border-geminii-600 p-4 flex flex-col gap-3">
+						<Picture src={p.photo} formats={["avif", "webp"]} widths={[480, 960]} sizes="(min-width: 640px) 45vw, 100vw" alt={p.alt} class={photoClass} />
+						<h4 class="text-white text-lg font-display font-bold">{p.name}</h4>
+						<p class="text-white"><span class="font-bold text-geminii-600">Tested:</span> {p.tested}</p>
+						<p class="text-white"><span class="font-bold text-geminii-600">Learned:</span> {p.learned}</p>
+					</li>
+				))}
+			</ul>
+		</details>
+
+		<details class={detailsClass}>
+			<summary class={summaryClass}>Scouting</summary>
+			<div class="mt-4">
+				<Paragraph className="max-w-none">Jason L. and Justin L. scout with a spreadsheet Earl C. built; it turns each match into points and ranks teams by average score and reliability for alliance picks.</Paragraph>
+			</div>
+		</details>
+	</section>
+</MainLayout>

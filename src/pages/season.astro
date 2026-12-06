@@ -1,0 +1,310 @@
+---
+import { Image } from "astro:assets";
+import MainLayout from "../layouts/MainLayout.astro";
+import Paragraph from "../components/Paragraph.astro";
+import Button from "../components/Button.astro";
+import StatTile from "../components/StatTile.astro";
+import firstLogo from "../assets/logos/first.png";
+import biobuzzLogo from "../assets/logos/biobuzz.png";
+
+const glance = [
+	{ value: "20", label: "members" },
+	{ value: "14", label: "joined with no robotics experience" },
+	{ value: "30", label: "after-school sessions, Sept 9 to Dec 4" },
+	{ value: "3", label: "subteams: Hardware, Software, Organization" },
+];
+
+const months = [
+	{
+		title: "September: Kickoff, workshops and research",
+		items: [
+			{ text: "FTC Kickoff (Sept 12), then Club Fair (Sept 18)", milestone: true },
+			{ text: "Four open workshops (Sept 16, 18, 30, Oct 2)", milestone: true },
+			{ text: "Game and competition research" },
+			{ text: "Robot planning and first build" },
+		],
+	},
+	{
+		title: "October: Building the robot and a team identity",
+		items: [
+			{ text: "Practice on last year's Everybot" },
+			{ text: "Build this year's Everybot" },
+			{ text: "Logo and brand kit" },
+			{ text: "Shirt size form" },
+			{ text: "First sponsor lead: AlgoX2", milestone: true },
+		],
+	},
+	{
+		title: "November: Finishing the robot and starting the portfolio",
+		items: [
+			{ text: "Finish Everybot: wiring, code, testing" },
+			{ text: "Define team identity" },
+			{ text: "Engineering portfolio" },
+		],
+	},
+	{
+		title: "December: Competition prep and finishing the portfolio",
+		items: [
+			{ text: "Driver practice and tuning" },
+			{ text: "Judging prep" },
+			{ text: "First competition: NYC Qualifier 4, Dec 6", milestone: true },
+		],
+	},
+];
+
+const firsts = [
+	{ title: "First session", date: "Sept 9", text: "The first of 30 after-school sessions through Dec 4." },
+	{ title: "First look at the game", date: "Sept 12", text: "NYC FIRST’s FTC Kickoff, held at The Browning School." },
+	{ title: "First recruits", date: "Sept 18", text: "Browning Club Fair." },
+	{ title: "First build", date: "Oct", text: "Practiced on last season’s Everybot, a starter robot design published by the Robonauts (FRC Team 118)." },
+	{ title: "First brand", date: "Oct", text: "Every member shared one design they liked and one they didn’t. Jeri C. drew Gem, our mascot." },
+	{ title: "First sponsor", date: "Oct", text: "AlgoX2, a data-streaming software company, the first of our three company sponsors (plus Browning)." },
+	{ title: "First robot", date: "Nov", text: "Wired, programmed and field-tested. For most of us, it was the first robot we ever built." },
+	{ title: "First portfolio", date: "Nov", text: "Written and designed by all three subteams." },
+	{ title: "First competition", date: "Dec", text: "NYC Qualifier 4, Dec 6." },
+];
+
+const goals = [
+	{ title: "Everyone counts", text: "A real subteam job for every member, any level.", measure: "Members with a subteam role", now: "15 of 20.", target: "All 20 by the end of the season.", owner: "Brandon C. and Peter P.", status: "On track" },
+	{ title: "Use every skill set", text: "Members from every skill set help build the robot.", measure: "Design and finance members on the robot", now: "2 of 5 (David A., Colin P.).", target: "All 5 by the end of the season.", owner: "Nate C.", status: "On track" },
+	{ title: "Teach beginners", text: "Teach our members and reach other students.", measure: "Teaching", now: "4 open workshops trained 30+ students; members teach at every meeting.", target: "One outreach event per month.", owner: "Justin L. and Brandon C.", status: "On track" },
+	{ title: "Make Geminii known", text: "Known as Browning’s team for beginners.", measure: "Sponsors and Instagram", now: "4 sponsors, 61 Instagram followers, 1 to 2 posts a week.", target: "2 more sponsors by Feb 1; 100 followers by season end.", owner: "Ninis T. and Colin P.", status: "On track" },
+	{ title: "Score every match", text: "A reliable autonomous and a catapult that scores.", measure: "Autonomous and HIVE scoring", now: "Practice-tested; first matches Dec 6.", target: "Autonomous works in 4 of 5 matches; HIVE scores every match.", owner: "William D. and Nate C.", status: "Behind", change: "To fix this, we decided to get Vladimir Parizhsky, a software engineer, to help us." },
+];
+
+const strengths = {
+	bullets: [
+		{ lead: "Planning ahead:", text: "with no past budget to copy, we found every funding source before buying." },
+		{ lead: "Student-run tracking:", text: "finance leads log every dollar; a mentor approves each purchase." },
+	],
+	action: "Essentials first, no custom parts or extra spares, and never over budget.",
+};
+const weaknesses = {
+	bullets: [
+		{ lead: "Planning:", text: "with no past season, we struggled to schedule meetings and set deadlines." },
+		{ lead: "3D printing:", text: "low infill made some catapult parts crack." },
+	],
+	action: "Weekly meetings with attendance; catapult parts reprinted in PETG at 100% infill.",
+};
+
+const risks = [
+	{ risk: "Leads graduate", likelihood: "High", mitigation: "Grade 9–10s shadow leads next year", sign: "Lead misses meetings" },
+	{ risk: "Code lost", likelihood: "Low", mitigation: "On our GitHub, plus our own copy", sign: "" },
+	{ risk: "Few funders", likelihood: "Medium", mitigation: "Renewals, family fundraiser this year", sign: "No renewal reply" },
+	{ risk: "Members move to varsity", likelihood: "High", mitigation: "Members who stay teach beginners", sign: "" },
+	{ risk: "Tight build time", likelihood: "Low", mitigation: "Tasks shared across members", sign: "" },
+	{ risk: "Late testing", likelihood: "High", mitigation: "Test dates set before each event", sign: "Untested 2 weeks out" },
+];
+
+const nextPlan = [
+	{ area: "Finance", plan: "Raise $10,000 for merch and a custom robot. $3,608.97 balance: spares, odometry pods, registration.", know: "Total in our finance sheet." },
+	{ area: "Members", plan: "Experienced members move to varsity; the rest teach beginners.", know: "Count at season end." },
+	{ area: "Leadership", plan: "Named at season end, trained by outgoing captains.", know: "New captains named." },
+	{ area: "Objectives", plan: "Working odometry autonomous; first custom subsystem.", know: "Auto works 4 of 5 matches." },
+];
+
+const pill = "font-mono font-bold text-xs uppercase tracking-widest px-2 py-0.5 rounded-full";
+---
+
+<MainLayout
+	title="Season"
+	description="Geminii, FTC Team 38977 at The Browning School in New York City: our rookie season timeline, goals, risks and what comes next."
+>
+	<Paragraph slot="subtitle">
+		Our rookie season, 2026–2027: 20 students, 14 of them new to robotics, one robot, and a first competition at NYC Qualifier 4 on Dec 6, 2026.
+	</Paragraph>
+
+	<section id="overview" class="w-full max-w-5xl mx-auto px-4 py-12 flex flex-col gap-6" aria-labelledby="overview-heading">
+		<div>
+			<p class="font-mono font-bold text-geminii-600 text-sm uppercase tracking-widest">Season</p>
+			<h2 id="overview-heading" class="text-white text-4xl font-display font-extrabold">At a glance</h2>
+		</div>
+		<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+			{glance.map((g) => <StatTile value={g.value} label={g.label} />)}
+		</div>
+		<div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+			<Image src={firstLogo} alt="FIRST" width={400} class="h-auto w-36" />
+			<Image src={biobuzzLogo} alt="BIOBUZZ presented by RTX" width={400} class="h-auto w-36" />
+			<p class="text-white">This season’s game is BIOBUZZ presented by RTX. <a href="/robot/#the-game" class="text-geminii-600 underline font-bold">How the game works</a></p>
+		</div>
+	</section>
+	<hr class="mx-auto w-9/10 max-w-5xl border-t-2 border-geminii-600" />
+
+	<section id="timeline" class="w-full max-w-5xl mx-auto px-4 py-12 flex flex-col gap-6" aria-labelledby="timeline-heading">
+		<div>
+			<p class="font-mono font-bold text-geminii-600 text-sm uppercase tracking-widest">Season timeline</p>
+			<h2 id="timeline-heading" class="text-white text-4xl font-display font-extrabold">From first meeting to first match</h2>
+		</div>
+		<div class="grid gap-4 md:grid-cols-2">
+			{months.map((m) => (
+				<div class="border-3 border-geminii-600 p-4 flex flex-col gap-3">
+					<h3 class="text-white text-xl font-display font-bold">{m.title}</h3>
+					<ul class="flex flex-col gap-2 text-white">
+						{m.items.map((i) => (
+							<li class="flex flex-wrap items-center gap-2">
+								<span>{i.text}</span>
+								{i.milestone && <span class={`${pill} bg-geminii-600 text-black`}>Milestone</span>}
+							</li>
+						))}
+					</ul>
+				</div>
+			))}
+		</div>
+		<details class="border-3 border-geminii-600 p-4">
+			<summary class="cursor-pointer font-display font-bold text-white text-xl">Nine firsts, with dates</summary>
+			<ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-4">
+				{firsts.map((f, i) => (
+					<li class="border-3 border-white p-4 flex flex-col gap-2">
+						<div class="flex items-center justify-between gap-2">
+							<span class="font-display font-bold text-geminii-600 text-3xl leading-none">{i + 1}</span>
+							<span class={`${pill} bg-white text-black`}>{f.date}</span>
+						</div>
+						<h3 class="text-white text-lg font-display font-bold">{f.title}</h3>
+						<p class="text-white">{f.text}</p>
+					</li>
+				))}
+			</ol>
+		</details>
+	</section>
+	<hr class="mx-auto w-9/10 max-w-5xl border-t-2 border-geminii-600" />
+
+	<section id="goals" class="w-full max-w-5xl mx-auto px-4 py-12 flex flex-col gap-6" aria-labelledby="goals-heading">
+		<div>
+			<p class="font-mono font-bold text-geminii-600 text-sm uppercase tracking-widest">Season goals</p>
+			<h2 id="goals-heading" class="text-white text-4xl font-display font-extrabold">How we’re doing against our goals</h2>
+		</div>
+		<p class="text-white">Five goals. Status as of Dec 4, 2026.</p>
+		<ol class="flex flex-col gap-4">
+			{goals.map((g, i) => (
+				<li class="border-3 border-geminii-600 p-4 flex flex-col gap-3">
+					<div class="flex items-start gap-4">
+						<span class="font-display font-bold text-geminii-600 text-3xl leading-none">{i + 1}</span>
+						<div class="flex-1 flex flex-col gap-1">
+							<h3 class="text-white text-xl font-display font-bold">{g.title}</h3>
+							<p class="text-white">{g.text}</p>
+						</div>
+						<span class={`${pill} shrink-0 ${g.status === "Behind" ? "bg-white text-black" : "bg-geminii-600 text-black"}`}>{g.status}</span>
+					</div>
+					{g.change && <p class="text-white font-bold">{g.change}</p>}
+					<details>
+						<summary class="cursor-pointer font-display font-bold text-geminii-600">Details</summary>
+						<dl class="text-white flex flex-col gap-2 mt-3">
+							<div><dt class="font-mono font-bold text-geminii-600 text-sm uppercase tracking-widest text-xs">Measure</dt><dd>{g.measure}</dd></div>
+							<div><dt class="font-mono font-bold text-geminii-600 text-sm uppercase tracking-widest text-xs">Now</dt><dd>{g.now}</dd></div>
+							<div><dt class="font-mono font-bold text-geminii-600 text-sm uppercase tracking-widest text-xs">Target</dt><dd>{g.target}</dd></div>
+							<div><dt class="font-mono font-bold text-geminii-600 text-sm uppercase tracking-widest text-xs">Owner</dt><dd>{g.owner}</dd></div>
+							<div><dt class="font-mono font-bold text-geminii-600 text-sm uppercase tracking-widest text-xs">Status</dt><dd>{g.status}</dd></div>
+						</dl>
+					</details>
+				</li>
+			))}
+		</ol>
+		<div class="bg-geminii-600 text-black p-4">
+			<h3 class="font-display font-bold text-xl">How we track</h3>
+			<p>Captains review each goal at the weekly meeting and track it in the team spreadsheet. A review found scheduling problems, so we started weekly meetings with attendance.</p>
+		</div>
+	</section>
+	<hr class="mx-auto w-9/10 max-w-5xl border-t-2 border-geminii-600" />
+
+	<section id="review" class="w-full max-w-5xl mx-auto px-4 py-12 flex flex-col gap-6" aria-labelledby="review-heading">
+		<div>
+			<p class="font-mono font-bold text-geminii-600 text-sm uppercase tracking-widest">Looking back</p>
+			<h2 id="review-heading" class="text-white text-4xl font-display font-extrabold">What went well, and what didn’t</h2>
+		</div>
+		<div class="grid gap-4 md:grid-cols-2">
+			{[{ name: "Strengths", d: strengths }, { name: "Weaknesses", d: weaknesses }].map(({ name, d }) => (
+				<div class="border-3 border-geminii-600 p-4 flex flex-col gap-3">
+					<h3 class="text-white text-xl font-display font-bold">{name}</h3>
+					<ul class="list-disc pl-5 text-white flex flex-col gap-2">
+						{d.bullets.map((b) => <li><span class="font-bold">{b.lead}</span> {b.text}</li>)}
+					</ul>
+					<p class="text-white"><span class="font-mono font-bold text-geminii-600 text-sm uppercase tracking-widest text-xs">What we’re doing</span><br />{d.action}</p>
+				</div>
+			))}
+		</div>
+		<details class="border-3 border-geminii-600 p-4">
+			<summary class="cursor-pointer font-display font-bold text-white text-xl">Risks we’re watching</summary>
+			<div class="overflow-x-auto mt-4">
+				<table class="data-table">
+					<caption class="text-white">Risks and how we manage them</caption>
+					<thead>
+						<tr>
+							<th scope="col">Risk</th>
+							<th scope="col">Likelihood</th>
+							<th scope="col">Mitigation</th>
+							<th scope="col">Warning sign</th>
+						</tr>
+					</thead>
+					<tbody>
+						{risks.map((r) => (
+							<tr>
+								<th scope="row">{r.risk}</th>
+								<td>{r.likelihood}</td>
+								<td>{r.mitigation}</td>
+								<td>{r.sign || "—"}</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+		</details>
+		<p class="text-white">
+			CAD was too slow, so we built the <a href="/robot/#what-broke" class="text-geminii-600 underline font-bold">Everybot in October</a>. Late testing led us to set test dates before each event.
+		</p>
+	</section>
+	<hr class="mx-auto w-9/10 max-w-5xl border-t-2 border-geminii-600" />
+
+	<section id="money" class="w-full max-w-5xl mx-auto px-4 py-12 flex flex-col gap-6" aria-labelledby="money-heading">
+		<div>
+			<p class="font-mono font-bold text-geminii-600 text-sm uppercase tracking-widest">Money</p>
+			<h2 id="money-heading" class="text-white text-4xl font-display font-extrabold">Sponsors and budget</h2>
+		</div>
+		<Paragraph className="max-w-none">
+			Four sponsors gave $8,000 to fund our first season, and student finance leads track every dollar. <a href="/giving/#where-it-goes" class="text-geminii-600 underline font-bold">See where the money goes</a>
+		</Paragraph>
+	</section>
+	<hr class="mx-auto w-9/10 max-w-5xl border-t-2 border-geminii-600" />
+
+	<section id="whats-next" class="w-full max-w-5xl mx-auto px-4 py-12 flex flex-col gap-6" aria-labelledby="whats-next-heading">
+		<div>
+			<p class="font-mono font-bold text-geminii-600 text-sm uppercase tracking-widest">What’s next</p>
+			<h2 id="whats-next-heading" class="text-white text-4xl font-display font-extrabold">Next season</h2>
+		</div>
+		<Paragraph className="max-w-none">
+			In September, 14 of our 20 members had no robotics experience. By December we had wired, programmed and tested our first robot, built a brand, won funding from three company sponsors and Browning, and written our first engineering portfolio.
+		</Paragraph>
+		<div class="border-3 border-geminii-600 p-4 flex flex-col gap-3">
+			<h3 class="text-white text-xl font-display font-bold">Varsity and leadership</h3>
+			<p class="text-white">At the end of the season, our captains plan to recommend experienced members who are ready for the varsity team. Members who stay will lead the subteams and teach next year’s beginners.</p>
+			<ul class="list-disc pl-5 text-white flex flex-col gap-2">
+				<li><span class="font-bold">Robot:</span> we plan to add odometry (small extra wheels with sensors that track where the robot is), then use Road Runner (software that makes the robot follow a planned path) so autonomous follows planned paths. <a href="/robot/#autonomous" class="text-geminii-600 underline">See autonomous</a>.</li>
+				<li><span class="font-bold">Team:</span> add leadership roles for returning members.</li>
+			</ul>
+		</div>
+		<details class="border-3 border-geminii-600 p-4">
+			<summary class="cursor-pointer font-display font-bold text-white text-xl">Our two-season plan</summary>
+			<div class="overflow-x-auto mt-4">
+				<table class="data-table">
+					<caption class="text-white">Next two seasons</caption>
+					<thead>
+						<tr>
+							<th scope="col">Area</th>
+							<th scope="col">Plan</th>
+							<th scope="col">How we’ll know</th>
+						</tr>
+					</thead>
+					<tbody>
+						{nextPlan.map((r) => (
+							<tr>
+								<th scope="row">{r.area}</th>
+								<td>{r.plan}</td>
+								<td>{r.know}</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+		</details>
+		<div><Button text="SUPPORT THE TEAM" href="/giving/" /></div>
+	</section>
+</MainLayout>

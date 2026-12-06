@@ -12,7 +12,7 @@ interface Props {
 	imageAlt?: string;
 	/** Keep the page out of search results (e.g. the 404 page). */
 	noindex?: boolean;
-	/** Breadcrumb trail below Home, e.g. [{ name: "About Us", path: "/about/" }]. */
+	/** Breadcrumb trail below Home, e.g. [{ name: "Team", path: "/team/" }]. */
 	breadcrumbs?: { name: string; path: string }[];
 	/** Extra schema.org nodes for this page (e.g. an FAQPage), merged into the site's JSON-LD graph. */
 	schema?: Record<string, unknown>[];
@@ -54,7 +54,7 @@ const structuredData = {
 			name: "Geminii Robotics",
 			alternateName: ["Geminii Robotics 38977", "Geminii 38977", "FTC Team 38977", "Geminii", "GEMINII"],
 			description:
-				"Geminii Robotics is FIRST Tech Challenge (FTC) Team 38977, a student-led robotics team at The Browning School in New York City and an affiliate of Ultro Robotics.",
+				"Geminii Robotics is FIRST Tech Challenge (FTC) Team 38977, a rookie robotics team built for beginners at The Browning School in New York City.",
 			url: new URL("/", site).href,
 			logo: {
 				"@type": "ImageObject",

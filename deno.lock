@@ -9,6 +9,7 @@
     "npm:astro-icon@^1.1.5": "1.1.5",
     "npm:astro@^5.11.0": "5.11.0_vite@6.3.5_zod@3.25.76",
     "npm:daisyui@^5.0.46": "5.0.46",
+    "npm:sharp@~0.34.2": "0.34.2",
     "npm:tailwindcss@^4.1.11": "4.1.11"
   },
   "npm": {
@@ -3484,6 +3485,7 @@
         "npm:astro-icon@^1.1.5",
         "npm:astro@^5.11.0",
         "npm:daisyui@^5.0.46",
+        "npm:sharp@~0.34.2",
         "npm:tailwindcss@^4.1.11"
       ]
     }
