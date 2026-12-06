@@ -6,7 +6,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check:seo": "deno run --allow-read --allow-env scripts/check-seo.mjs dist",
+    "test": "deno test --allow-read --allow-env scripts/"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.4.1",

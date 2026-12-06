@@ -103,12 +103,28 @@ const nextPlan = [
 	{ area: "Objectives", plan: "Working odometry autonomous; first custom subsystem.", know: "Auto works 4 of 5 matches." },
 ];
 
+// shortcut: no venue on the site yet, so this isn't eligible for Google's Event rich result; add location.name/address once known.
+const qualifierSchema = {
+	"@type": "SportsEvent",
+	"@id": new URL("/season/#nyc-qualifier-4", Astro.site).href,
+	name: "NYC FIRST Tech Challenge Qualifier 4 (2026–2027, BIOBUZZ)",
+	startDate: "2026-12-06",
+	eventStatus: "https://schema.org/EventScheduled",
+	eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+	sport: "Robotics",
+	location: { "@type": "Place", name: "New York City", address: { "@type": "PostalAddress", addressLocality: "New York", addressRegion: "NY", addressCountry: "US" } },
+	organizer: { "@type": "Organization", name: "NYC FIRST", url: "https://www.nycfirst.org/" },
+	competitor: { "@id": new URL("/#organization", Astro.site).href },
+};
+
 const pill = "font-mono font-bold text-xs uppercase tracking-widest px-2 py-0.5 rounded-full";
 ---
 
 <MainLayout
 	title="Season"
-	description="Geminii, FTC Team 38977 at The Browning School in New York City: our rookie season timeline, goals, risks and what comes next."
+	seoTitle="2026–27 Rookie FTC Season"
+	description="Geminii Robotics, FTC Team 38977 at The Browning School in NYC. Our rookie BIOBUZZ season from Kickoff to NYC Qualifier 4: goals, risks and what’s next."
+	schema={[qualifierSchema]}
 >
 	<Paragraph slot="subtitle">
 		Our rookie season, 2026–2027: 20 students, 14 of them new to robotics, one robot, and a first competition at NYC Qualifier 4 on Dec 6, 2026.

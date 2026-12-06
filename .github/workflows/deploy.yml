@@ -25,6 +25,8 @@ jobs:
     steps:
       - name: Setup repo
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history: the sitemap's <lastmod> comes from git
 
       - name: Setup Deno
         uses: denoland/setup-deno@v2
@@ -41,6 +43,11 @@ jobs:
           PUBLIC_GA_MEASUREMENT_ID: ${{ vars.PUBLIC_GA_MEASUREMENT_ID }}
           PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.PUBLIC_GOOGLE_SITE_VERIFICATION }}
           PUBLIC_BING_SITE_VERIFICATION: ${{ vars.PUBLIC_BING_SITE_VERIFICATION }}
+
+      - name: Check SEO (titles, descriptions, H1s, canonicals, alt text, links, sitemap)
+        run: |
+          deno task test
+          deno task check:seo
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

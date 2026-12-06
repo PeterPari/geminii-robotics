@@ -4,17 +4,19 @@ import BaseLayout from "./BaseLayout.astro";
 
 interface Props {
     title: string;
+    /** Keyword-rich browser-tab title; the visible heading and breadcrumb keep `title`. */
+    seoTitle?: string;
     heading?: string;
     description: string;
     noindex?: boolean;
     schema?: Record<string, unknown>[];
 }
 
-const { title, heading = title.toUpperCase(), description, noindex = false, schema = [] } = Astro.props;
+const { title, seoTitle = title, heading = title.toUpperCase(), description, noindex = false, schema = [] } = Astro.props;
 ---
 
 <BaseLayout
-    title={`${title} | Geminii Robotics FTC 38977`}
+    title={`${seoTitle} | Geminii Robotics FTC 38977`}
     description={description}
     noindex={noindex}
     schema={schema}

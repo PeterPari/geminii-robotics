@@ -73,6 +73,16 @@ Google Analytics and the Search Console / Bing verification tags turn on when th
 
 The keyword map, audit results and setup steps are in [docs/SEO.md](docs/SEO.md).
 
+Check SEO on the built site (titles, descriptions, H1s, canonicals, alt text, links, sitemap; the deploy runs this too and fails on any problem):
+```bash
+deno task check:seo
+```
+
+Run the SEO check's tests:
+```bash
+deno task test
+```
+
 # TODO
 - [x] finish building content pages
 - [ ] convert navbar to use CSS scroll-driven animations instead of JS
