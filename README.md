@@ -35,7 +35,7 @@ Our website uses the [Astro](https://astro.build/) web framework, as well as [Ta
 The code in this repository is licensed under the GNU General Public License v3.0 or later (GPL-3.0-or-later). See the [LICENSE](LICENSE) file for details.
 
 ### Assets & Content
-The image assets in this repository, located under `public/**` and `src/assets/*`, documentation, and/or other written content are licensed under the Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), except for third-party assets hosted in `src/assets/sponsors`. See the [LICENSE-CC-BY-SA-4.0](LICENSE-CC-BY-SA-4.0) file for details.
+The image assets in this repository, located under `public/**` and `src/assets/*`, documentation, and/or other written content are licensed under the Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). See the [LICENSE-CC-BY-SA-4.0](LICENSE-CC-BY-SA-4.0) file for details.
 
 ## Copyright
 Copyright © Ultro Robotics
@@ -74,12 +74,5 @@ The keyword map, audit results and setup steps are in [docs/SEO.md](docs/SEO.md)
 # TODO
 - [ ] finish building content pages
 - [ ] convert navbar to use CSS scroll-driven animations instead of JS
-- [x] footer
-- [x] replace logos with transparent SVG assets
-- [x] ~~mobile support~~ (sort of)
 - [ ] View Transition API
-- [ ] accessibility: respect reduced motion, etc..
-- [ ] make this website as fast as humanly possible
-  - [ ] optimize css, js bundles
-  - [ ] inline critical css (see [@playform/inline](https://github.com/PlayForm/Inline)
-  - [x] preload fonts
+- [ ] inline critical css (see [@playform/inline](https://github.com/PlayForm/Inline))

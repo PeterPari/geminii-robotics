@@ -2,7 +2,6 @@
 @plugin "daisyui" {
     exclude: scrollbar, svg, rootcolor;
 }
-/* Could more be excluded? */
 
 /* GEMINII typeface: Arvo Regular 400 and Bold 700, self-hosted (SIL OFL 1.1, see /assets/fonts/OFL.txt).
    Rules copied from the brand kit's css/fonts.css; only the url() paths differ. */
@@ -52,7 +51,6 @@
     --color-gray-200: var(--gm-white);
     --color-gray-300: var(--gm-teal);
     --color-gray-400: var(--gm-teal);
-    --color-slate-500: var(--gm-white);
 
     /* Arvo only. font-mono is a design face on this site (headings, labels), not a code face. */
     --font-sans: var(--gm-font-family);
@@ -138,7 +136,6 @@ pre {
 
 /* opacity-based colors become the solid palette color for the surface */
 .bg-black\/20,
-.bg-black\/40,
 .bg-black\/60 {
     background-color: var(--gm-black);
 }
@@ -160,21 +157,16 @@ pre {
     --tw-shadow-color: rgb(0 0 0 / 0.25);
 }
 
-/* logo slot: the layout sets the height, keep the kit file's aspect ratio */
-#fullnav > a > img {
-    width: auto;
-}
-
 /* buttons: teal fill with black text; on hover the fill hands over to the surface, text turns white */
-button.button {
+.button {
     color: var(--gm-black);
 }
 
-button.button:hover {
+.button:hover {
     color: var(--gm-white);
 }
 
-button.button:focus-visible {
+.button:focus-visible {
     --tw-ring-color: var(--gm-white);
 }
 
