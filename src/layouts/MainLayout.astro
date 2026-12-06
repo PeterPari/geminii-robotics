@@ -6,12 +6,11 @@ interface Props {
     title: string;
     heading?: string;
     description: string;
-    className?: string;
     noindex?: boolean;
     schema?: Record<string, unknown>[];
 }
 
-const { title, heading = title.toUpperCase(), description, className, noindex = false, schema = [] } = Astro.props;
+const { title, heading = title.toUpperCase(), description, noindex = false, schema = [] } = Astro.props;
 ---
 
 <BaseLayout
@@ -21,7 +20,7 @@ const { title, heading = title.toUpperCase(), description, className, noindex = 
     schema={schema}
     breadcrumbs={noindex ? [] : [{ name: title, path: Astro.url.pathname }]}
 >
-    <PageHeading heading={heading} className={className}>
+    <PageHeading heading={heading}>
         <slot name="subtitle"/>
     </PageHeading>
     <slot />

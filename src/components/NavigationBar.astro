@@ -9,17 +9,6 @@ interface NavItem {
 
 const { expandedNav = false } = Astro.props;
 
-const navHeight = 20;
-const expandedHeight = expandedNav ? 48 : 20;
-
-/*
-    PLEASE ASTRO FIX THIS
-    const tailwindNavHeight = `h-${navHeight.toString()}`;
-    const tailwindExpandedHeight = `h-${expandedHeight.toString()}`;
-*/
-const tailwindNavHeight = "h-20";
-const tailwindExpandedHeight = expandedNav ? "h-48" : "h-20";
-
 const leftNavItems: NavItem[] = [
     { title: "About", href: "/about/" },
 ];
@@ -35,14 +24,10 @@ const currentPath = Astro.url.pathname;
 
 <nav
     id="fullnav"
-    {...expandedNav && {
-        "data-navheight": navHeight.toString(),
-        "data-expandedheight": expandedHeight.toString()
-    }}
-    class={`bg-black/60 font-display font-medium max-sm:h-20 ${tailwindExpandedHeight} backdrop-blur-sm flex ${expandedNav ? "fixed inset-x-0 border-b-black/60" : "sticky border-b-gray-200/30"} max-lg:items-center max-lg:justify-center top-0 w-full transition-colors duration-100 z-10 border-b-2 shadow-sm`}
+    class={`bg-black/60 font-display font-medium max-sm:h-20 ${expandedNav ? "h-48" : "h-20"} backdrop-blur-sm flex ${expandedNav ? "fixed inset-x-0 border-b-black/60" : "sticky border-b-gray-200/30"} max-lg:items-center max-lg:justify-center top-0 w-full transition-colors duration-100 z-10 border-b-2 shadow-sm`}
 >
     <div
-        class={`text-white text-lg ${tailwindNavHeight} flex flex-1 items-center justify-end`}
+        class="text-white text-lg h-20 flex flex-1 items-center justify-end"
     >
         {
             leftNavItems.map((item) => (
@@ -55,14 +40,14 @@ const currentPath = Astro.url.pathname;
             ))
         }
     </div>
-    <a href="/" class={`group flex-none flex items-center justify-center ${tailwindNavHeight} max-w-full`} aria-label="GEMINII logo">
+    <a href="/" class="group flex-none flex items-center justify-center h-20 max-w-full" aria-label="GEMINII logo">
         <span class="relative inline-block">
             <img id="nav-wordmark" fetchpriority="high" src="/assets/brand/wordmark-white.svg" data-color-src="/assets/brand/wordmark-full-color-on-dark.svg" alt="GEMINII" title="GEMINII" aria-label="GEMINII" width="170" height="48" class="h-12 w-auto block" />
             <img src="/assets/brand/wordmark-full-color-on-dark.svg" alt="" aria-hidden="true" width="170" height="48" class="absolute inset-0 h-12 w-auto opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 group-focus-visible:opacity-100" />
         </span>
     </a>
     <div
-        class={`text-white text-lg ${tailwindNavHeight} flex flex-1 items-center justify-between`}
+        class="text-white text-lg h-20 flex flex-1 items-center justify-between"
     >
         <div class="justify-self-start">
             {
@@ -189,38 +174,23 @@ const currentPath = Astro.url.pathname;
         }
     </script>
     <script>
-        const navbar = document.getElementById("fullnav");
-
-        const logoMin = parseInt(navbar?.dataset?.navheight ?? "20");
-        const logoMax = parseInt(navbar?.dataset?.expandedheight ?? "48");
-
-        const scrollScale = 0.25 * parseFloat(getComputedStyle(document.documentElement).fontSize);
-
+        // Nav shrinks from h-48 to h-20 as the page scrolls; phones keep h-20 (max-sm:h-20).
+        const navbar = document.getElementById("fullnav")!;
+        const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+        const min = 5 * rem;
+        const max = 12 * rem;
+        const phone = matchMedia("(max-width: 639px)");
         let ticking = false;
 
         window.addEventListener("scroll", () => {
-            // Sync animation with repaints
-            if (!ticking) {
-                window.requestAnimationFrame(() => {
-                    const scrollPosition = window.scrollY;
-                    const logoSize = Math.max(
-                        logoMin * scrollScale,
-                        logoMax * scrollScale - scrollPosition,
-                    );
-
-                    if (navbar) navbar.style.height = `${logoSize}px`;
-                    if (logoMax * scrollScale - scrollPosition <= logoMin * scrollScale) {
-                        navbar?.classList.add("border-b-gray-200/30");
-                        navbar?.classList.remove("bg-black/40");
-                    } else {
-                        navbar?.classList.add("bg-black/40");
-                        navbar?.classList.remove("border-b-gray-200/30");
-                    }
-                    ticking = false;
-                });
-
-                ticking = true;
-            }
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(() => {
+                ticking = false;
+                const open = max - window.scrollY;
+                navbar.style.height = phone.matches ? "" : `${Math.max(min, open)}px`;
+                navbar.classList.toggle("border-b-gray-200/30", open <= min);
+            });
         });
     </script>
 )}

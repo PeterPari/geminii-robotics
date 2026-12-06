@@ -139,7 +139,7 @@ These also ship as `FAQPage` structured data. Google now shows FAQ rich results 
 | Alt text | ✅ Every `<img>` has alt text. Decorative duplicates use `alt=""` with `aria-hidden`. |
 | Internal linking | ✅ Home body links to Outreach and Giving. Outreach links to About and Giving. About links to Giving. Nav and footer link everywhere. |
 | Keyword cannibalisation | ✅ None (see the keyword map). |
-| Content audit and pruning | ✅ 4 indexable pages, all with a distinct purpose, so there is nothing to prune. The legacy `/old/` Ultro pages were already removed. `src/assets/robotics.webp` isn't used by any page; it's not published, but it's dead weight in the repo. |
+| Content audit and pruning | ✅ 4 indexable pages, all with a distinct purpose, so there is nothing to prune. The legacy `/old/` Ultro pages were already removed. |
 | Content freshness | ✅ Current for the first (2026–27) season. **Each season:** update the "first season" wording on About and Giving, add competition results, and add a robot or season page. Fresh, specific content ranks better. |
 
 ## 5. Ideas for growing content (highest value first)
