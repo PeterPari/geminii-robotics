@@ -1,0 +1,38 @@
+---
+import { getImage } from "astro:assets";
+
+interface Props {
+	poster: ImageMetadata;
+	posterAlt: string;
+}
+
+const { poster, posterAlt } = Astro.props;
+const posterImg = await getImage({ src: poster, format: "webp", width: 1440 });
+---
+
+<figure class="w-full border-3 border-geminii-600 bg-white">
+	<model-viewer
+		src="/models/everybot.glb"
+		alt={posterAlt}
+		camera-controls
+		auto-rotate
+		touch-action="pan-y"
+		interaction-prompt="none"
+		shadow-intensity="1"
+		environment-image="neutral"
+		class="block w-full h-auto aspect-[4/3] lg:aspect-[16/9]"
+		style="--poster-color: #fff; background: #fff;"
+	>
+		<!-- Shows as a plain image until model-viewer loads, then becomes its poster. -->
+		<img slot="poster" src={posterImg.src} alt={posterAlt} width={posterImg.attributes.width} height={posterImg.attributes.height} fetchpriority="high" class="w-full h-full object-contain p-4 sm:p-8" />
+	</model-viewer>
+</figure>
+
+<!-- Our GLB is meshopt-compressed; model-viewer needs the decoder location set before it loads. -->
+<script is:inline>
+	self.ModelViewerElement = { meshoptDecoderLocation: "https://cdn.jsdelivr.net/npm/meshoptimizer@0.22.0/meshopt_decoder.js" };
+</script>
+<!-- Load model-viewer (~1 MB with three.js) after the page has loaded, so the robot spins on arrival without delaying first paint. -->
+<script is:inline>
+	addEventListener("load", () => import("https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"), { once: true });
+</script>

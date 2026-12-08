@@ -4,7 +4,7 @@ import MainLayout from "../layouts/MainLayout.astro";
 import Paragraph from "../components/Paragraph.astro";
 import Link from "../components/Link.astro";
 import StatTile from "../components/StatTile.astro";
-import RobotViewer from "../components/RobotViewer.astro";
+import RobotModelViewer from "../components/RobotModelViewer.astro";
 
 import robotRender from "../assets/robot/geminii-robot.png";
 import armAssembly from "../assets/photos/arm-assembly.jpg";
@@ -42,17 +42,6 @@ const subsystems = [
 	{ id: "flower-hood", name: "Flower hood", text: "Rubber bands lift it with no motor. A hook on the intake releases it, and the spring lets it give way if hit.", helpers: "Elian C., Ateeb F., Luca J., Ian R." },
 ];
 
-const bySubsystemId = Object.fromEntries(subsystems.map((s) => [s.id, s]));
-const viewerSubsystems = [
-	{ id: "drivetrain", name: "Drivetrain" },
-	{ id: "frame", name: "Frame" },
-	{ id: "intake", name: "Intake" },
-	{ id: "hopper", name: "Hopper" },
-	{ id: "catapult", name: "Catapult" },
-	{ id: "flower-arm", name: "Flower arm" },
-	{ id: "flower-hood", name: "Flower hood" },
-	{ id: "electronics", name: "Electronics" },
-].map((v) => ({ ...v, text: bySubsystemId[v.id]?.text }));
 
 const catapultVsShooter = [
 	{ row: "Motors", catapult: "Fewer", shooter: "More" },
@@ -221,7 +210,7 @@ const buildPhotos = [
 
 	<!-- 1. Hero -->
 	<section id="meet-robot" class={sectionClass} aria-label="Our robot at a glance">
-		<RobotViewer poster={robotRender} posterAlt="Geminii robot, full CAD render" subsystems={viewerSubsystems} />
+		<RobotModelViewer poster={robotRender} posterAlt="Geminii robot, full CAD render" />
 		<ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Robot at a glance">
 			{stats.map((s) => <li><StatTile value={s.value} label={s.label} /></li>)}
 		</ul>
@@ -256,7 +245,6 @@ const buildPhotos = [
 				<li class="border-3 border-geminii-600 p-4 flex flex-col gap-2">
 					<h3 class={h3Class}>{s.name}</h3>
 					<p class="text-white">{s.text}</p>
-					<button type="button" hidden data-show-subsystem={s.id} class="self-start font-mono font-bold text-xs uppercase tracking-widest px-2 py-1 border-2 border-geminii-600 text-geminii-600 hover:bg-geminii-600 hover:text-black focus-visible:outline-3 focus-visible:outline-geminii-600 focus-visible:outline-offset-2">Show in 3D</button>
 					<p class="text-white text-sm mt-auto"><span class="font-bold text-geminii-600">Helpers:</span> {s.helpers}</p>
 				</li>
 			))}
