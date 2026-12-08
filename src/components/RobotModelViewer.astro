@@ -16,6 +16,8 @@ const posterImg = await getImage({ src: poster, format: "webp", width: 1440 });
 		alt={posterAlt}
 		camera-controls
 		auto-rotate
+		auto-rotate-delay="0"
+		loading="eager"
 		touch-action="pan-y"
 		interaction-prompt="none"
 		shadow-intensity="1"
@@ -32,7 +34,5 @@ const posterImg = await getImage({ src: poster, format: "webp", width: 1440 });
 <script is:inline>
 	self.ModelViewerElement = { meshoptDecoderLocation: "https://cdn.jsdelivr.net/npm/meshoptimizer@0.22.0/meshopt_decoder.js" };
 </script>
-<!-- Load model-viewer (~1 MB with three.js) after the page has loaded, so the robot spins on arrival without delaying first paint. -->
-<script is:inline>
-	addEventListener("load", () => import("https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"), { once: true });
-</script>
+<!-- Module scripts are deferred: model-viewer (~1 MB with three.js) loads right away without blocking the HTML. -->
+<script is:inline type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
