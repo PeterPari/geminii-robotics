@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Geminii Portfolio</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2.1.1/css/pico.cyan.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.css">
+<style>
+  html, body { height: 100%; }
+  body { display: grid; grid-template-columns: 150px minmax(0, 1fr); margin: 0; }
+  #side { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--pico-muted-border-color); }
+  #rail { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+  .thumb { position: relative; display: block; width: 120px; padding: 0; margin: 0; border: 2px solid transparent; border-radius: 4px; background: none; flex: none; }
+  .thumb[aria-current="page"] { border-color: var(--pico-primary); }
+  .thumb .box { width: 116px; height: 150px; overflow: hidden; }
+  .thumb iframe { width: 816px; height: 1056px; border: 0; transform: scale(0.1422); transform-origin: 0 0; pointer-events: none; }
+  .thumb .num { display: block; font-size: 0.8rem; color: var(--pico-muted-color); }
+  .thumb .warn { position: absolute; top: 4px; right: 4px; color: var(--pico-del-color); background: var(--pico-background-color); border-radius: 50%; padding: 2px; display: none; }
+  .thumb.over .warn { display: block; }
+  #stage { overflow: auto; padding: 16px; }
+  #wrap { margin: 0 auto; overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,.25); }
+  #page { width: 816px; height: 1056px; border: 0; transform-origin: 0 0; display: block; }
+  #tools { display: flex; gap: 8px; align-items: center; padding: 12px 12px 0; }
+  #tools button, dialog .icons button { width: 44px; height: 44px; padding: 0; display: inline-grid; place-items: center; margin: 0; }
+  #sync { width: 44px; height: 44px; display: grid; place-items: center; background: var(--pico-background-color); border-radius: 50%; }
+  #sync [data-s] { display: none; border-bottom: 0; }
+  #sync[data-state="ok"] [data-s="ok"], #sync[data-state="busy"] [data-s="busy"], #sync[data-state="err"] [data-s="err"] { display: block; }
+  #sync [data-s="ok"] { color: var(--pico-ins-color); }
+  #sync [data-s="err"] { color: var(--pico-del-color); }
+  #sync [data-s="busy"] svg { animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  dialog .icons { display: flex; gap: 8px; justify-content: flex-end; }
+  #cropBox { max-height: 60vh; }
+  #cropBox img { display: block; max-width: 100%; }
+  .err { color: var(--pico-del-color); display: flex; gap: 6px; align-items: center; }
+  .quality { display: flex; gap: 8px; flex-wrap: wrap; }
+  .quality button { flex: 1; }
+  @media (max-width: 767px) {
+    body { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+    #side { order: 2; flex-direction: row; border-right: 0; border-top: 1px solid var(--pico-muted-border-color); }
+    #tools { flex-direction: column; padding: 8px; }
+    #rail { flex-direction: row; overflow-x: auto; overflow-y: hidden; padding: 8px; }
+    .thumb { width: 64px; }
+    .thumb .box { width: 60px; height: 78px; }
+    .thumb iframe { transform: scale(0.0736); }
+    #stage { padding: 8px; }
+  }
+</style>
+</head>
+<body>
+<aside id="side">
+<div id="tools">
+  <span id="sync" role="status" data-state="ok">
+    <span data-s="ok" data-tooltip="Saved" data-placement="bottom" aria-label="Saved"><i data-lucide="cloud-check"></i></span>
+    <span data-s="busy" aria-label="Saving"><i data-lucide="loader-circle"></i></span>
+    <span data-s="err" data-tooltip="Not saved" data-placement="bottom" aria-label="Not saved"><i data-lucide="cloud-alert"></i></span>
+  </span>
+  <button id="pdfBtn" class="secondary" data-tooltip="Download PDF" data-placement="bottom" aria-label="Download PDF"><i data-lucide="printer"></i></button>
+</div>
+<nav id="rail" aria-label="Pages"></nav>
+</aside>
+<main id="stage"><div id="wrap"><iframe id="page" title="Page"></iframe></div></main>
+
+<dialog id="loginDlg">
+  <article>
+    <form id="loginForm">
+      <input name="password" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required>
+      <input name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" required>
+      <p class="err" id="loginErr" hidden><i data-lucide="triangle-alert"></i>Wrong password</p>
+      <div class="icons"><button type="submit" data-tooltip="Log in" aria-label="Log in"><i data-lucide="log-in"></i></button></div>
+    </form>
+  </article>
+</dialog>
+
+<dialog id="conflictDlg">
+  <article>
+    <p class="err"><i data-lucide="triangle-alert"></i>Changed elsewhere</p>
+    <footer>
+      <button id="reloadBtn" class="secondary">Reload</button>
+      <button id="keepBtn">Keep mine</button>
+    </footer>
+  </article>
+</dialog>
+
+<dialog id="imgDlg">
+  <article>
+    <div id="cropBox"><img id="cropImg" alt=""></div>
+    <input id="altInput" placeholder="Alt text" aria-label="Alt text">
+    <p class="err" id="imgErr" hidden><i data-lucide="triangle-alert"></i><span></span></p>
+    <input id="fileInput" type="file" accept="image/*" hidden>
+    <div class="icons">
+      <button id="replaceBtn" class="secondary" data-tooltip="Replace" aria-label="Replace image"><i data-lucide="image-up"></i></button>
+      <button id="imgCancel" class="secondary outline" data-tooltip="Cancel" aria-label="Cancel"><i data-lucide="x"></i></button>
+      <button id="imgSave" data-tooltip="Save" aria-label="Save image"><i data-lucide="check"></i></button>
+    </div>
+  </article>
+</dialog>
+
+<dialog id="pdfDlg">
+  <article>
+    <div class="quality">
+      <button data-q="low" class="secondary">Draft</button>
+      <button data-q="std">Standard</button>
+      <button data-q="high" class="secondary">High</button>
+    </div>
+  </article>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.89.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.js"></script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

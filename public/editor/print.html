@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Geminii Engineering Portfolio</title>
+<style>
+  body { margin: 0; }
+  body > div { position: relative; break-after: page; }
+  body > div:last-of-type { break-after: auto; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+</style>
+</head>
+<body>
+<script type="module">
+  // All 16 pages in one document at the chosen image quality, then the print dialog (Save as PDF).
+  import { withImages, loadImages } from "./page.js";
+  import * as gh from "./gh.js";
+  const asked = new URLSearchParams(location.search).get("q");
+  const q = ["low", "std", "high"].includes(asked) ? asked : "std";
+  const list = await gh.index();
+  const pages = await Promise.all(list.map((p) => gh.page(p.n)));
+  document.body.insertAdjacentHTML("beforeend", pages.map((p) => withImages(p.html, q)).join(""));
+  await loadImages(document, gh.img);
+  await document.fonts.ready;
+  await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
+  document.body.dataset.ready = "1";
+  if (!navigator.webdriver) print();
+</script>
+</body>
+</html>

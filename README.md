@@ -40,6 +40,9 @@ The image assets in this repository, located under `public/**` and `src/assets/*
 ## Copyright
 Copyright © Ultro Robotics
 
+# Portfolio editor
+`/editor/` (files in `public/editor/`, not linked or indexed) edits the engineering portfolio. Pages and images live in the private repo `PeterPari/geminii-portfolio-data`; every save is a commit there, not here. The team password unlocks a GitHub token stored encrypted in `public/editor/key.json`. To change the password or a renewed token, run `node lock.mjs` in `Engineering-Portfolio/portfolio-editor/`, then commit `key.json`.
+
 # Development
 Install dependencies:
 ```bash
